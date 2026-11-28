@@ -1,8 +1,8 @@
-// The matching game on screen: the same sets, letters and coloured backs as
+// The matching game on screen: the same sets, letters and colored backs as
 // the printed game cards (pdf/cards.js), for a child to play with a finger or
 // a mouse. Turn two cards; a pair stays up, two different words turn back.
 // Each card is read aloud as it turns, if the browser has a voice. Free, no
-// licence: nothing here is printed.
+// license: nothing here is printed.
 import { planCards, cardsInk, cleanWords, LISTS, PICTURE_SET, OWN_BACK } from "../pdf/cards.js";
 import { pictureFor } from "../pdf/pictures.js";
 import { px } from "./px.js";
@@ -88,7 +88,7 @@ const picImage = (word) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // "Your words": a teacher's own list, up to the biggest game, played free on
-// screen (printing them is the licence). The words ride in the address, so
+// screen (printing them is the license). The words ride in the address, so
 // the game can be sent home or to the class as a link.
 const OWN = "own", OWN_MAX = 8;
 let set = "short-a", pairs = 6, ownWords = [];
@@ -143,7 +143,7 @@ function deal() {
     return;
   }
   inPlay = Math.min(pairs, own ? ownWords.length : pairs);
-  if (own) el.ownNote.textContent = `${ownWords.length > inPlay ? `Your ${ownWords.length} words: ${ownWords.join(", ")}. Each game picks ${inPlay} of them.` : `${inPlay} pairs: ${ownWords.join(", ")}.`} Playing them here is free; printing your own words as cards comes with the ${PRICE_LABEL} Trace Press licence.`;
+  if (own) el.ownNote.textContent = `${ownWords.length > inPlay ? `Your ${ownWords.length} words: ${ownWords.join(", ")}. Each game picks ${inPlay} of them.` : `${inPlay} pairs: ${ownWords.join(", ")}.`} Playing them here is free; printing your own words as cards comes with the ${PRICE_LABEL} Trace Press license.`;
   const words = shuffle([...(own ? ownWords : isPics(set) ? PIC_SETS[set].words : LISTS[set].words)]).slice(0, inPlay);
   const img = wordImages(words);
   const cards = shuffle(words.flatMap((w) => [[w, false], [w, isPics(set)]]));

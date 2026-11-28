@@ -1,6 +1,6 @@
 // Free: every page carries a footer line naming Trace Press, which makes the
 // book unsellable but shows the whole product working. Licensed: no footer.
-// The licence is a record in localStorage written after /api/verify confirms
+// The license is a record in localStorage written after /api/verify confirms
 // a paid Stripe checkout on the Trace Press Payment Link for an email.
 // Copied from Puzzle Press (app/src/ui/license.js) with its own storage key.
 

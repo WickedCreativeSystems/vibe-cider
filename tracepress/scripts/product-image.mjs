@@ -31,7 +31,7 @@ page.drawSvgPath(
 );
 
 const unit = 62; // one guide unit in points: headline to baseline is 124
-const baseY = 225; // the guide spans -1..2 units, centred on the card
+const baseY = 225; // the guide spans -1..2 units, centered on the card
 const left = 80, right = S - 80;
 const guide = (u, opts) => page.drawLine({ start: { x: left, y: baseY + u * unit }, end: { x: right, y: baseY + u * unit }, thickness: 2, ...opts });
 guide(2, { color: rgb(0.55, 0.55, 0.55) });
@@ -59,7 +59,7 @@ function letter(ch, x) {
   }
 }
 
-// "Aa", centred on the card.
+// "Aa", centered on the card.
 const gap = 0.7;
 const total = (PRINT.A.width + gap + PRINT.a.width) * unit;
 const startX = (S - total) / 2;

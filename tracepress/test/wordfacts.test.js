@@ -1,4 +1,4 @@
-// A word page's "Which letters the words practise" and "The words by length
+// A word page's "Which letters the words practice" and "The words by length
 // and strokes" are counted from its own word list and the shapes Trace Press
 // draws. Every page that carries them is checked here, against the words its
 // "Make a … book" button opens, so a changed word or glyph must change the page.
@@ -12,7 +12,7 @@ import { pictureFor } from "../src/pdf/pictures.js";
 const dir = new URL("../public/", import.meta.url);
 const pages = readdirSync(dir).filter((f) => f.endsWith(".html"))
   .map((f) => [f, readFileSync(new URL(f, dir), "utf8")])
-  .filter(([, html]) => html.includes("Which letters the words practise"));
+  .filter(([, html]) => html.includes("Which letters the words practice"));
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const list = (a) => (a.length === 1 ? a[0] : a.slice(0, -1).join(", ") + " and " + a.at(-1));
 const letters = (w) => [...w.replace(/ /g, "")];

@@ -54,7 +54,7 @@ function compose(ch, accent) {
 
 // The cedilla hangs from the bottom of the c, written after it, top down:
 // a short drop, then a hook curling back to the left. The c's bowl bottoms
-// out at its centre, so the drop starts on the letter, as a cedilla does.
+// out at its center, so the drop starts on the letter, as a cedilla does.
 function cedilla(ch) {
   const g = PRINT[ch.normalize("NFD")[0]];
   const c = g.width / 2;

@@ -26,7 +26,8 @@ test("no two dots of a letter crowd each other, even where a stroke retraces a l
 // humps leaving the stem, e's bowl leaving its bar, r, B) the dot that would
 // fill the gap would crowd a dot on the other path, and so it is skipped.
 // Measured 2026-09-29: the worst is 0.75 (e, 0.6" guide), and the proof reads
-// clean there.
+// clean there. 2026-11-28, after a curve's stretch beside a stem was left to
+// the stem's dots: the worst is 0.79 (u, 0.6" guide).
 test("no gap in the trace: every point of every stroke has a dot nearby", () => {
   for (const s of SPACINGS) {
     for (const [ch, glyph] of Object.entries(PRINT)) {

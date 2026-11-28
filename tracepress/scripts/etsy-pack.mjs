@@ -41,15 +41,15 @@ async function pack({ file, title, words, back, sections, cover }) {
   const W = 8.5 * PT, H = 11 * PT, cx = W / 2;
   const p = doc.addPage([W, H]);
   const ink = rgb(0.1, 0.1, 0.1), soft = rgb(0.35, 0.35, 0.35), accent = rgb(...(cover.color || ORANGE));
-  const centre = (t, font, size, y, color = ink) => p.drawText(t, { x: cx - font.widthOfTextAtSize(t, size) / 2, y, size, font, color });
-  centre(cover.title, bold, 30, H - 110, accent);
-  centre(cover.sub, regular, 15, H - 140, soft);
+  const center = (t, font, size, y, color = ink) => p.drawText(t, { x: cx - font.widthOfTextAtSize(t, size) / 2, y, size, font, color });
+  center(cover.title, bold, 30, H - 110, accent);
+  center(cover.sub, regular, 15, H - 140, soft);
   // A row of the pack's own pictures, as drawn on its pages.
   const pics = cover.pictures, size = 64, gap = 22;
   const rowW = pics.length * size + (pics.length - 1) * gap;
   drawShapes(p, pics.map((w, i) => ({ kind: "outline", paths: pictureFor(w), x: cx - rowW / 2 + i * (size + gap), y: H - 180, scale: size / 24, width: 2.2, color: [0.2, 0.2, 0.2] })), { bold, regular });
   let y = H - 310;
-  centre("What is inside", bold, 18, y);
+  center("What is inside", bold, 18, y);
   y -= 34;
   let page = 2;
   for (const s of sections) {
@@ -62,10 +62,10 @@ async function pack({ file, title, words, back, sections, cover }) {
     page += s.pages;
   }
   y -= 6;
-  centre("How to print", bold, 18, y);
+  center("How to print", bold, 18, y);
   y -= 30;
   for (const line of cover.print) { p.drawText("•  " + line, { x: 90, y, size: 11.5, font: regular, color: soft }); y -= 18; }
-  centre(cover.licence, regular, 10, 60, soft);
+  center(cover.license, regular, 10, 60, soft);
 
   for (const s of sections) {
     const src = await PDFDocument.load(await s.render());
@@ -88,7 +88,7 @@ function holiday({ slug, label, words, back, backName, pictures, first, last }) 
     sections: [
       {
         name: "20 tracing worksheets", pages: 20,
-        about: [`One ${label} word a page, from ${first} to ${last}: a picture to colour,`, "numbered start dots, stroke arrows, then dotted rows to trace."],
+        about: [`One ${label} word a page, from ${first} to ${last}: a picture to color,`, "numbered start dots, stroke arrows, then dotted rows to trace."],
         render: async () => {
           const whole = await PDFDocument.load(await renderBook({ trim: "8.5x11", guideIn: 0.75, words, licensed: true }, fonts));
           const doc = await PDFDocument.create();
@@ -125,7 +125,7 @@ function holiday({ slug, label, words, back, backName, pictures, first, last }) 
         `    flipping on the long edge, so every card has ${backName} back.`,
         "Or print the fronts only, on card stock, and play face down.",
       ],
-      licence: "For use in your own home or classroom. Please do not resell or share the file.",
+      license: "For use in your own home or classroom. Please do not resell or share the file.",
     },
   });
 }

@@ -64,7 +64,7 @@ test("the print chart has A–Z and 0–9 once, solid, apart, inside the margins
     assert.ok(letters.every((l) => l.solid), at);
     assert.ok(chart.guideIn > 0.25, `${at}: guide only ${chart.guideIn}"`);
     const ink = pageInk(chart, { licensed: true });
-    // Solid: no grey trace dots, no green start dots, no arrows.
+    // Solid: no gray trace dots, no green start dots, no arrows.
     assert.ok(!ink.some((s) => s.kind === "tri"), `${at}: arrows`);
     const m = marginsForPage(geom, pageNumber);
     const strokes = ink.filter((s) => s.kind === "line" && !s.dash && s.width > 1);

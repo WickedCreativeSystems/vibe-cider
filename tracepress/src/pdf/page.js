@@ -2,7 +2,7 @@
 //
 //   model row  the letter pair (A a) drawn large, with its numbered starts and
 //              direction arrows: how to write it
-//   trace rows each letter repeated across the line as dots: practise it
+//   trace rows each letter repeated across the line as dots: practice it
 //   free rows  one dotted letter, then an empty guide: write it alone
 //
 // Everything is laid out first as plain numbers (`letterPage`), so a test can
@@ -71,7 +71,7 @@ export const WATERMARK = "Made with Trace Press, free preview — tracepress.ban
 // in points, with `unit` the size of one guide unit.
 // "A is for apple": with `picture` on, a letter's page also has a picture of
 // a word that starts with it, the word printed under it, for a child to
-// colour. X has "box" (x at the end, as many alphabet books do it); Q has
+// color. X has "box" (x at the end, as many alphabet books do it); Q has
 // "quilt", drawn for Trace Press, since no icon set has a child's Q picture.
 export const LETTER_WORDS = {
   A: "apple", B: "ball", C: "cat", D: "dog", E: "egg", F: "fish", G: "grape", H: "horse", I: "ice cream",
@@ -79,7 +79,7 @@ export const LETTER_WORDS = {
   T: "tree", U: "umbrella", V: "van", W: "watch", X: "box", Y: "yarn", Z: "zeppelin",
 };
 // Counting pictures: with `picture` on, a number page 1–9 has that many stars
-// to count and colour, its number word under them. 0 has none, so its page is
+// to count and color, its number word under them. 0 has none, so its page is
 // the plain one.
 export const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 export const COUNT_PICTURE = "star";
@@ -127,12 +127,12 @@ export function letterPage({ geom, pageNumber, letters, guideIn, picture = false
     const ls = labelFor(size);
     if (!count) pictures.push({ paths, x: cx - size / 2, y: top, size });
     else {
-      // n pictures on a grid inside the same size × size square, centred in it.
+      // n pictures on a grid inside the same size × size square, centered in it.
       const cols = countCols(count), rowsN = Math.ceil(count / cols), cell = size / Math.max(cols, rowsN);
       const y0 = top - (size - rowsN * cell) / 2;
       for (let i = 0; i < count; i++) {
         const r = Math.floor(i / cols), inRow = Math.min(cols, count - r * cols);
-        const x0 = cx - (inRow * cell) / 2; // a short last row is centred
+        const x0 = cx - (inRow * cell) / 2; // a short last row is centered
         const c = i - r * cols;
         pictures.push({ paths, x: x0 + c * cell + 0.1 * cell, y: y0 - r * cell - 0.1 * cell, size: 0.8 * cell });
       }
@@ -216,7 +216,7 @@ export function donePage({ geom, pageNumber, guideIn }) {
 // The copyright page, if chosen: after the name page, or first without one,
 // so in print it is on the back of the name page.
 // "Copyright © year", the author (the cover form's) wrapped to the box at
-// about 0.6 em a character, then "All rights reserved.", centred low on the
+// about 0.6 em a character, then "All rights reserved.", centered low on the
 // page. With no author the second line is left out.
 export const RIGHTS = "All rights reserved.";
 export const COPYRIGHT_PT = 9;

@@ -83,7 +83,7 @@ const RUNGS = [
   ["cards", "ran /sight-word-flash-cards"],
   ["cardstouched", "changed a flash card control"],
   ["cardspairs", "ticked Matching game (each word twice)"],
-  ["cardsbacks", "ticked Coloured backs"],
+  ["cardsbacks", "ticked Colored backs"],
   ["cardspay", "picked Your own words (shown the price)"],
   ["cardsdownload", "pressed Download flash cards"],
   ["cardsmade", "got flash cards"],

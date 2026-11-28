@@ -53,9 +53,9 @@ await scene(`<h2>Capital and lowercase<br>side by side</h2>
   <p>On four-line handwriting guides,<br>so you can see where each letter<br>starts and stops.</p>`);
 await wait(4400);
 
-await scene(`<h2>To practise, not just look:<br>a page for every letter</h2>
+await scene(`<h2>To practice, not just look:<br>a page for every letter</h2>
   <div class="row">${card(F, "f")}${card(Q, "q")}</div>
-  <p>The letter once in solid cursive,<br>then rows of it in grey to write over.<br>A to Z, 26 pages, also free.</p>`);
+  <p>The letter once in solid cursive,<br>then rows of it in gray to write over.<br>A to Z, 26 pages, also free.</p>`);
 await wait(4600);
 
 await scene(`<h2>Making a cursive workbook<br>to sell on Amazon KDP?</h2>

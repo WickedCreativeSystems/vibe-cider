@@ -3,7 +3,7 @@
 // dots and arrows) and of the first trace row, at every trim and guide size;
 // the model row's guide lines stop short of a picture beside it; a word with
 // no picture gets the same page as before; and the outlines are
-// strokes only, so a child can colour them in.
+// strokes only, so a child can color them in.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -181,7 +181,7 @@ test("pictures are outlines: stroked, never filled", () => {
   assert.equal(outline[0].fill, undefined);
   const draw = readFileSync(new URL("../src/pdf/draw.js", import.meta.url), "utf8");
   const branch = draw.slice(draw.indexOf('s.kind === "outline"'), draw.indexOf("}", draw.indexOf('s.kind === "outline"')));
-  assert.ok(branch.includes("borderColor") && !/[^r]color:/.test(branch), "draw.js outline must not set a fill colour");
+  assert.ok(branch.includes("borderColor") && !/[^r]color:/.test(branch), "draw.js outline must not set a fill color");
 });
 
 test("pdf-lib can draw every picture's paths", async () => {
@@ -223,8 +223,8 @@ test("each word page names the sources of its own pictures", () => {
     assert.equal(words.length, 20, f);
     const lucide = words.filter((w) => WORDS[w].startsWith("lucide:"));
     const said = lucide.length
-      ? `${N[20 - lucide.length]} of the twenty pictures on this page are from Tabler Icons, under the MIT licence, and ${N[lucide.length].toLowerCase()} ${lucide.length > 1 ? "are" : "is"} from Lucide, under the ISC licence: ${and(lucide)}.`
-      : "All twenty pictures on this page are from Tabler Icons, under the MIT licence.";
+      ? `${N[20 - lucide.length]} of the twenty pictures on this page are from Tabler Icons, under the MIT license, and ${N[lucide.length].toLowerCase()} ${lucide.length > 1 ? "are" : "is"} from Lucide, under the ISC license: ${and(lucide)}.`
+      : "All twenty pictures on this page are from Tabler Icons, under the MIT license.";
     assert.ok(html.includes(said), `${f}: ${said}`);
     if (html.includes("Tabler has no icon for any of those")) for (const w of lucide) assert.ok(!tabler.includes(`${w}.svg`), `${f}: Tabler has ${w}`);
     if (lucide.includes("nut")) assert.ok(tabler.includes("nut.svg") && html.includes("Tabler has a nut, but it's the kind that goes on a bolt."), f);

@@ -15,7 +15,7 @@ import fontkit from "@pdf-lib/fontkit";
 import { cursiveWidth } from "../src/pdf/cursive.js";
 
 const DPI = 100;
-const INK = 200; // grey level below which a pixel counts as ink
+const INK = 200; // gray level below which a pixel counts as ink
 const tmp = mkdtempSync(join(tmpdir(), "tp-ink-"));
 // Free books: they carry everything a paid book does plus the watermark line.
 const fonts = { bold: readFileSync(new URL("../fonts/LiberationSans-Bold.ttf", import.meta.url)), regular: readFileSync(new URL("../fonts/LiberationSans-Regular.ttf", import.meta.url)), cursive: readFileSync(new URL("../public/fonts/PlaywriteUSTrad.ttf", import.meta.url)) };

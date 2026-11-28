@@ -1,7 +1,7 @@
 // A cursive page: a model row, trace rows, then free rows, like a print
 // letter page (page.js), but the marks are runs of joined cursive text
 // (cursive.js) rather than dotted strokes. There are no start dots or arrows:
-// the model is drawn solid and the trace rows in light grey to write over.
+// the model is drawn solid and the trace rows in light gray to write over.
 //
 // Pure, like plan.js. The width of cursive text comes from the font, so the
 // caller passes `measure(text, unit)` (cursiveWidth bound to a loaded font)

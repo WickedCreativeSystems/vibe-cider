@@ -26,9 +26,9 @@ export function listingText(o) {
   if (o.chart) inside.push(`An alphabet chart: every letter, A to Z, capital and lowercase, and the numbers 0 to 9 on one page, in solid ${cursive ? "cursive" : "print"} to copy from.`);
   if (o.lines) inside.push("Pre-writing lines to trace first: straight lines, slants, zigzags, waves, circles and crosses (4 pages).");
   if (o.shapes) inside.push("Six shapes to trace: square, triangle, rectangle, diamond, star and heart, each with a start dot and arrows.");
-  inside.push(`The alphabet, A to Z, ${cases} letters, a page each, ${how}.${o.abc && !cursive ? ` Each letter page has a picture to colour, A is for ${LETTER_WORDS.A} to Z is for ${LETTER_WORDS.Z}.` : ""}`);
+  inside.push(`The alphabet, A to Z, ${cases} letters, a page each, ${how}.${o.abc && !cursive ? ` Each letter page has a picture to color, A is for ${LETTER_WORDS.A} to Z is for ${LETTER_WORDS.Z}.` : ""}`);
   if (o.numbers) inside.push(`Numbers 0 to 9, a page each${cursive ? "" : ", with start dots and arrows like the letters"}.${o.abc && !cursive ? " Pages 1 to 9 have that many stars to count." : ""}`);
-  if (words.length) inside.push(`${words.length} word${words.length === 1 ? "" : "s"} to trace, a page each: ${list(words)}.${pictured.length === words.length ? " Each word has a picture to colour." : pictured.length ? ` ${pictured.length} of them ${pictured.length === 1 ? "has" : "have"} a picture to colour.` : ""}`);
+  if (words.length) inside.push(`${words.length} word${words.length === 1 ? "" : "s"} to trace, a page each: ${list(words)}.${pictured.length === words.length ? " Each word has a picture to color." : pictured.length ? ` ${pictured.length} of them ${pictured.length === 1 ? "has" : "have"} a picture to color.` : ""}`);
   if (o.done) inside.push(`A "Well done!" page at the end, with a line for the child's name.`);
 
   const lines = [

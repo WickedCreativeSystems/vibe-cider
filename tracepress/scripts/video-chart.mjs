@@ -55,7 +55,7 @@ await scene(`<h2>Letters as a child<br>writes them</h2>
   <p>Not a book typeface: the a and g<br>are a circle and a line, on four-line<br>handwriting guides.</p>`);
 await wait(4400);
 
-await scene(`<h2>To practise, not just look:<br>a page for every letter</h2>
+await scene(`<h2>To practice, not just look:<br>a page for every letter</h2>
   <div class="row">${card(UP, "G")}${card(LO, "g")}</div>
   <p>A numbered dot where each stroke starts,<br>an arrow for the way it goes, then rows<br>to trace. A to Z, capital and lowercase, free.</p>`);
 await wait(4600);

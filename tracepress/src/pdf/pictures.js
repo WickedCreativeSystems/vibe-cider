@@ -4,10 +4,10 @@
 //
 // Tabler Icons, https://tabler.io/icons
 // MIT License. Copyright (c) 2020-2026 Paweł Kuna.
-// The full licence text is public/licenses/tabler-icons.txt.
+// The full license text is public/licenses/tabler-icons.txt.
 // Animals Tabler lacks are from Lucide 1.50.0, https://lucide.dev
 // ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
-// The full licence text is public/licenses/lucide.txt.
+// The full license text is public/licenses/lucide.txt.
 // quilt: drawn for Trace Press (scripts/pictures.mjs).
 // pumpkin: the Tabler icon without its face, with two ribs (scripts/pictures.mjs WITHOUT, WITH).
 export const PICTURES = {

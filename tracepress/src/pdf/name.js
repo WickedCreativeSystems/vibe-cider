@@ -42,7 +42,7 @@ const plain = (ch) => ({ minX: 0, maxX: PRINT[ch].width });
 
 // `picture` (pictures.js paths) puts an outline picture of the word at the
 // right end of the model row, or above it for a long word, for a child to
-// colour. The trace rows start below whichever is lower.
+// color. The trace rows start below whichever is lower.
 export function namePage({ geom, pageNumber = 1, name, guideIn, picture = null }) {
   const box = contentBox(geom, pageNumber);
   const width = box.right - box.left;
@@ -113,7 +113,7 @@ export function namePage({ geom, pageNumber = 1, name, guideIn, picture = null }
 }
 
 // In cursive (`script: "cursive"`, with `measure` as for planBook) the sheet
-// is a cursive word page: the name solid, rows of it in grey to write over,
+// is a cursive word page: the name solid, rows of it in gray to write over,
 // then empty rows, as in a cursive book.
 // `pictures`: draw the word's picture, if it has one, as a workbook's word
 // page does. The words tool asks for it; the name tool doesn't.

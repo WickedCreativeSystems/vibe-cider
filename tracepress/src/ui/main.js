@@ -20,7 +20,7 @@ const PAY_URL = window.TRACE_PRESS_PAY_URL || "";
 source();
 const SUPPORT = "support@bananafest-destiny.com";
 
-// A licence verified in this tab still counts when the browser refuses to
+// A license verified in this tab still counts when the browser refuses to
 // store it (private windows).
 let sessionLicense = null;
 const getLicense = () => storedLicense() ?? sessionLicense;

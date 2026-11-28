@@ -16,8 +16,8 @@ export const MARKETPLACE = "Amazon.com (US)";
 
 export const INKS = {
   black: { label: "Black ink" },
-  premiumColor: { label: "Premium colour" },
-  standardColor: { label: "Standard colour" },
+  premiumColor: { label: "Premium color" },
+  standardColor: { label: "Standard color" },
   // A paper, not an ink, but KDP prices it as its own row: black ink on
   // groundwood, about 5% cheaper a page, flat to 112 pages rather than 110.
   groundwood: { label: "Black ink, groundwood paper" },

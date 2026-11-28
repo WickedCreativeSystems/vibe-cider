@@ -39,7 +39,7 @@ export const PRINT = {
   // slide right along the midline. Zaner-Bloser's manuscript stroke
   // descriptions and primarylearning.org's lowercase f page agree.
   f: { width: 1, strokes: [[circle(0.65, 1.6, 0.4, 30, 180), line(0.25, 1.6, 0.25, 0)], [line(0, 1, 0.8, 1)]] },
-  g: { width: 1, strokes: [[BOWL(0, 360), line(1, 0.5, 1, 1), line(1, 1, 1, -0.75), circle(0.75, -0.75, 0.25, 0, -180)]] },
+  g: { width: 1, strokes: [[BOWL(0, 360), line(1, 0.5, 1, 1), line(1, 1, 1, -0.5), circle(0.5, -0.5, 0.5, 0, -150)]] },
   h: { width: 1, strokes: [[line(0, 2, 0, 0), line(0, 0, 0, 0.5), BOWL(180, 0), line(1, 0.5, 1, 0)]] },
   i: { width: 0, strokes: [[line(0, 1, 0, 0)], [dot(0, 1.5)]] },
   j: { width: 0.5, strokes: [[line(0.5, 1, 0.5, -0.75), circle(0.25, -0.75, 0.25, 0, -180)], [dot(0.5, 1.5)]] },
@@ -106,7 +106,7 @@ export const PRINT = {
   // first, 5 gets its hat last, and 8 is an S with a line back up.
   // Shapes are checked against the chart by eye (the boss sent it 09-30 after
   // the first drawings looked wrong): 2's curve meets its slant at the tangent,
-  // and 8 starts at top centre, so the line home crosses at the waist and a
+  // and 8 starts at top center, so the line home crosses at the waist and a
   // short curve closes the top loop.
   0: { width: 1.3, strokes: [[arc(0.65, 1, 0.65, 1, 90, 450)]] },
   1: { width: 0, strokes: [[line(0, 2, 0, 0)]] },

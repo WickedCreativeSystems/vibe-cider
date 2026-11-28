@@ -1,6 +1,6 @@
 // Raw portrait footage for the house channel: the word and picture matching
 // cards. It opens on a finished sheet filling the frame and holds it (the
-// docent's retention lead, 10-27), then its coloured back and two more sheets,
+// docent's retention lead, 10-27), then its colored back and two more sheets,
 // then the live tool set to the same game by its URL, and then to single
 // picture cards, so nothing is tapped and no tap ring is drawn into the
 // product frame (the docent's rule, 10-28). Sheets come from the live sample

@@ -13,7 +13,7 @@ import { LABEL_PT, LINE_W, LETTER_GAP } from "./page.js";
 
 // Dolch's lists, as on /sight-word-tracing-workbook, then a dozen CVC words
 // for each short vowel, the sets a teacher sorts a matching game by.
-// `back`: the colour of the set's card backs, so a mixed pile sorts by set.
+// `back`: the color of the set's card backs, so a mixed pile sorts by set.
 export const LISTS = {
   "pre-primer": { label: "Dolch pre-primer", back: [0.16, 0.42, 0.72], words: "a and away big blue can come down find for funny go help here I in is it jump little look make me my not one play red run said see the three to two up we where yellow you".split(" ") },
   primer: { label: "Dolch primer", back: [0.45, 0.3, 0.65], words: "all am are at ate be black brown but came did do eat four get good have he into like must new no now on our out please pretty ran ride saw say she so soon that there they this too under want was well went what white who will with yes".split(" ") },
@@ -72,16 +72,16 @@ function extent(ch) {
 // A word's width in units, with `gap` units between letters.
 const span = (word, gap) => [...word].reduce((w, ch) => w + LETTERS[ch].width, 0) + gap * (word.length - 1);
 
-// Letters of `word` centred on cx, `gap` units apart.
+// Letters of `word` centered on cx, `gap` units apart.
 function lineUp(word, cx, unit, gap) {
   let x = cx - (span(word, gap) * unit) / 2;
   return [...word].map((ch) => { const l = { ch, x }; x += (LETTERS[ch].width + gap) * unit; return l; });
 }
 
 // `words`: the cards, in order. `trace`: add the dotted copy. `tag`: a small
-// grey label in each card's corner (the list's name), or none. `pairs`: each
+// gray label in each card's corner (the list's name), or none. `pairs`: each
 // word twice, for a matching game, with every sheet holding whole pairs so
-// one sheet is one game. `back`: a colour to print on the back of every card,
+// one sheet is one game. `back`: a color to print on the back of every card,
 // as a page after each sheet, for printing double-sided.
 // `pictures`: draw each word's picture too (see PICTURE_SET).
 export function planCards({ sheet = "letter-3x5", words = LISTS["pre-primer"].words, trace = false, tag = "", pairs = false, back = null, pictures = false } = {}) {
@@ -127,9 +127,9 @@ export function planCards({ sheet = "letter-3x5", words = LISTS["pre-primer"].wo
 // card printed alone.
 export const CARDS_FOOTER = "Free sight word cards from tracepress.bananafest-destiny.com";
 
-// A back is one block of colour over the whole grid and BLEED past it, so a
+// A back is one block of color over the whole grid and BLEED past it, so a
 // printer that shifts the second side by a few millimetres still covers every
-// card. Every card's back is the same and the grid is centred, so the back
+// card. Every card's back is the same and the grid is centered, so the back
 // lines up whichever edge the printer flips on.
 export const BLEED = 0.25 * PT;
 function backInk({ geom, sheet, grid, tag }, page) {
@@ -176,7 +176,7 @@ export function cardsInk(plan, page, { licensed = false } = {}) {
       inTop -= boxH;
     }
     const solidBottom = trace ? inBottom + (inTop - inBottom) * 0.45 : inBottom;
-    // The solid word, its ink centred in its share of the card.
+    // The solid word, its ink centered in its share of the card.
     const ext = [...card.word].map(extent);
     const top = Math.max(...ext.map((e) => e.maxY)), bottom = Math.min(...ext.map((e) => e.minY));
     const baseY = (inTop + solidBottom) / 2 - ((top + bottom) / 2) * unit;

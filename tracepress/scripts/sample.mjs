@@ -75,12 +75,12 @@ export const SAMPLES = {
   abc: {
     file: "alphabet-tracing-worksheets-with-pictures.pdf",
     title: "Free Alphabet Tracing Worksheets with Pictures, A–Z (PDF)",
-    subject: "26 printable alphabet tracing pages, A is for apple to Z is for zeppelin: each letter large with numbered start dots and stroke-order arrows, a picture to colour with its word, then rows of dotted letters to trace on four-line guides with 1-inch lines for ages 4 to 5. 8.5 x 11. Made free with Trace Press.",
+    subject: "26 printable alphabet tracing pages, A is for apple to Z is for zeppelin: each letter large with numbered start dots and stroke-order arrows, a picture to color with its word, then rows of dotted letters to trace on four-line guides with 1-inch lines for ages 4 to 5. 8.5 x 11. Made free with Trace Press.",
   },
   counting: {
     file: "number-tracing-worksheets-with-pictures.pdf",
     title: "Free Number Tracing Worksheets with Pictures, 0–9 (PDF)",
-    subject: "Ten printable number tracing pages, 0 to 9: each digit large with a numbered start dot and stroke-order arrows, stars to count and colour on pages 1 to 9 with the number word, then rows of dotted digits to trace on four-line guides with 1-inch lines for ages 4 to 5. 8.5 x 11. Made free with Trace Press.",
+    subject: "Ten printable number tracing pages, 0 to 9: each digit large with a numbered start dot and stroke-order arrows, stars to count and color on pages 1 to 9 with the number word, then rows of dotted digits to trace on four-line guides with 1-inch lines for ages 4 to 5. 8.5 x 11. Made free with Trace Press.",
   },
   upper: {
     file: "uppercase-letter-tracing-worksheets.pdf",
@@ -95,7 +95,7 @@ export const SAMPLES = {
   cursiveAdult: {
     file: "cursive-practice-sheets-for-adults.pdf",
     title: "Free Cursive Practice Sheets for Adults, A–Z (PDF) · Trace Press",
-    subject: "26 printable cursive handwriting practice pages for adults and older students: each capital and lowercase letter in solid cursive, then rows in grey to trace, on 0.45-inch four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "26 printable cursive handwriting practice pages for adults and older students: each capital and lowercase letter in solid cursive, then rows in gray to trace, on 0.45-inch four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   printAdult: {
     file: "handwriting-practice-sheets-for-adults.pdf",
@@ -110,32 +110,32 @@ export const SAMPLES = {
   halloween: {
     file: "halloween-tracing-worksheets.pdf",
     title: "Free Halloween Tracing Worksheets: 20 Words to Trace (PDF)",
-    subject: "20 printable Halloween word tracing worksheets: bat, moon, ghost, pumpkin, spider and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable Halloween word tracing worksheets: bat, moon, ghost, pumpkin, spider and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   thanksgiving: {
     file: "thanksgiving-tracing-worksheets.pdf",
     title: "Free Thanksgiving Tracing Worksheets: 20 Words to Trace (PDF)",
-    subject: "20 printable Thanksgiving word tracing worksheets: cake, bread, apple, pumpkin, feather and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable Thanksgiving word tracing worksheets: cake, bread, apple, pumpkin, feather and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   pictureWords: {
     file: "picture-word-tracing-worksheets.pdf",
     title: "Word Tracing Worksheets with Pictures: 20 First Words (Free PDF)",
-    subject: "20 printable first-word tracing worksheets: cat, dog, sun, fish, ball, apple and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable first-word tracing worksheets: cat, dog, sun, fish, ball, apple and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   transportation: {
     file: "transportation-tracing-worksheets.pdf",
     title: "Free Transportation Tracing Worksheets: 20 Vehicle Words (PDF)",
-    subject: "20 printable transportation word tracing worksheets: car, bus, train, tractor, firetruck, helicopter and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable transportation word tracing worksheets: car, bus, train, tractor, firetruck, helicopter and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   animals: {
     file: "animal-tracing-worksheets.pdf",
     title: "Free Animal Tracing Worksheets: 20 Animal Words to Trace (PDF)",
-    subject: "20 printable animal word tracing worksheets: cat, dog, fish, rabbit, turtle, butterfly and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable animal word tracing worksheets: cat, dog, fish, rabbit, turtle, butterfly and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   food: {
     file: "food-tracing-worksheets.pdf",
     title: "Free Food Tracing Worksheets: 20 Food Words to Trace (PDF)",
-    subject: "20 printable food word tracing worksheets: egg, apple, pizza, banana, carrot, broccoli and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable food word tracing worksheets: egg, apple, pizza, banana, carrot, broccoli and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   colors: {
     file: "color-words-tracing-worksheets.pdf",
@@ -155,17 +155,17 @@ export const SAMPLES = {
   christmas: {
     file: "christmas-tracing-worksheets.pdf",
     title: "Free Christmas Tracing Worksheets: 20 Words to Trace (PDF)",
-    subject: "20 printable Christmas word tracing worksheets: star, bell, snowman, reindeer, gingerbread and more, each with a picture to colour, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
+    subject: "20 printable Christmas word tracing worksheets: star, bell, snowman, reindeer, gingerbread and more, each with a picture to color, numbered start dots, stroke-order arrows and dotted rows to trace on four-line guides. 8.5 x 11. Made free with Trace Press.",
   },
   cursiveBook: {
     file: "cursive-handwriting-workbook-sample-8.5x11.pdf",
     title: "Free Cursive Handwriting Workbook PDF, A–Z, 0–9, Words · Trace Press",
-    subject: "A 76-page cursive handwriting workbook: A to Z, 0 to 9 and the 40 Dolch pre-primer sight words in joined cursive, solid once, then grey rows to trace on four-line guides. 8.5 x 11, laid out to Amazon KDP's rules. Made free with Trace Press.",
+    subject: "A 76-page cursive handwriting workbook: A to Z, 0 to 9 and the 40 Dolch pre-primer sight words in joined cursive, solid once, then gray rows to trace on four-line guides. 8.5 x 11, laid out to Amazon KDP's rules. Made free with Trace Press.",
   },
   cursive: {
     file: "cursive-letter-tracing-worksheets.pdf",
     title: "Free Cursive Letter Tracing Worksheets A–Z, PDF · Trace Press",
-    subject: "26 printable cursive alphabet tracing pages, A to Z: the capital and lowercase letter in solid cursive, rows of grey cursive letters to trace on four-line handwriting guides, then rows to write alone. 8.5 x 11. Made free with Trace Press.",
+    subject: "26 printable cursive alphabet tracing pages, A to Z: the capital and lowercase letter in solid cursive, rows of gray cursive letters to trace on four-line handwriting guides, then rows to write alone. 8.5 x 11. Made free with Trace Press.",
   },
 };
 
@@ -338,7 +338,7 @@ for (const trim of Object.keys(TRIMS)) {
   const sample = {
     file: "cursive-name-tracing-worksheet-maya.pdf",
     title: "Free Cursive Name Tracing Worksheet, Example for Maya (PDF)",
-    subject: "A one-page cursive name tracing worksheet: the name in solid joined cursive, rows of it in light grey to trace over on four-line handwriting guides, then blank lines. 8.5 x 11. Make one for any name, free, with Trace Press.",
+    subject: "A one-page cursive name tracing worksheet: the name in solid joined cursive, rows of it in light gray to trace over on four-line handwriting guides, then blank lines. 8.5 x 11. Make one for any name, free, with Trace Press.",
   };
   const doc = await PDFDocument.load(await renderName({ name: "Maya", trim: TRIM, guideIn: GUIDE_IN, script: "cursive" }, fonts));
   meta(doc, sample);
@@ -457,8 +457,8 @@ async function sheets(sample, render, plans, ink) {
   }, () => renderCards(opts, fonts), plan.pages, (p) => cardsInk(plan, p));
 }
 // The matching games: each word twice, 2.5" cards twelve to a sheet, each
-// sheet followed by its set's coloured back. Fronts carry the footer link;
-// backs are plain colour, so a face-down card gives nothing away.
+// sheet followed by its set's colored back. Fronts carry the footer link;
+// backs are plain color, so a face-down card gives nothing away.
 async function matching(sample, keys) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -487,18 +487,18 @@ async function matching(sample, keys) {
 await matching({
   file: "short-vowel-matching-cards.pdf",
   title: "Free Short Vowel Matching Cards, CVC Memory Game (PDF) · Trace Press",
-  subject: "A short vowel matching game: short a, e, i, o and u, twelve CVC words each (cat, bed, pig, dog, bug and more), every word on two 2.5 inch cards, twelve cards to a US Letter sheet. Each sheet is followed by a coloured back for double-sided printing. Free from Trace Press.",
+  subject: "A short vowel matching game: short a, e, i, o and u, twelve CVC words each (cat, bed, pig, dog, bug and more), every word on two 2.5 inch cards, twelve cards to a US Letter sheet. Each sheet is followed by a colored back for double-sided printing. Free from Trace Press.",
 }, ["short-a", "short-e", "short-i", "short-o", "short-u"]);
 // The 40 pre-primer words, six pairs a sheet: seven sheets, fourteen pages.
 // A teacher's own sight word sets were games of this shape (2026-10-28).
 await matching({
   file: "sight-word-matching-game-pre-primer.pdf",
   title: "Free Sight Word Matching Game, Dolch Pre-Primer (PDF) · Trace Press",
-  subject: "A sight word matching game: the 40 Dolch pre-primer words (a, and, the, see, said and more), every word on two 2.5 inch cards, twelve cards to a US Letter sheet. Each sheet is followed by a coloured back for double-sided printing. Free from Trace Press.",
+  subject: "A sight word matching game: the 40 Dolch pre-primer words (a, and, the, see, said and more), every word on two 2.5 inch cards, twelve cards to a US Letter sheet. Each sheet is followed by a colored back for double-sided printing. Free from Trace Press.",
 }, ["pre-primer"]);
 // Word and picture: each word's pair is its picture. 29 words, five sheets.
 await matching({
   file: "word-picture-matching-cards.pdf",
   title: "Free Word and Picture Matching Cards, CVC (PDF) · Trace Press",
-  subject: "A word to picture matching game: 29 short vowel words (cat, bed, pig, dog, sun and more), each on one 2.5 inch card with its outline picture on another, twelve cards to a US Letter sheet. Each sheet is followed by a coloured back for double-sided printing. Free from Trace Press.",
+  subject: "A word to picture matching game: 29 short vowel words (cat, bed, pig, dog, sun and more), each on one 2.5 inch card with its outline picture on another, twelve cards to a US Letter sheet. Each sheet is followed by a colored back for double-sided printing. Free from Trace Press.",
 }, ["pictures"]);

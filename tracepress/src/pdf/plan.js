@@ -82,7 +82,7 @@ export function planBook({ trim = "8.5x11", bleed = false, guideIn = 0.75, numbe
 
 // Page numbers, if chosen: each page's own number in the footer strip, at the
 // outside corner (right on odd pages, left on even), 9pt, level with the
-// free book's centred footer line and clear of it on every trim
+// free book's centered footer line and clear of it on every trim
 // (test/folio.test.js). The front matter (title, copyright and name pages)
 // is counted but not numbered.
 export const FOLIO_PT = 9;

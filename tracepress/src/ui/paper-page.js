@@ -1,6 +1,6 @@
 // The handwriting paper page: pick a trim, a line size and a page count, see
 // a left and a right page as they print, download the PDF. Free, so no
-// licence and no footer.
+// license and no footer.
 import { planPaper, PAPER_PAGES } from "../pdf/paper.js";
 import { GUIDES } from "../pdf/plan.js";
 import { TRIMS } from "../pdf/kdp.js";

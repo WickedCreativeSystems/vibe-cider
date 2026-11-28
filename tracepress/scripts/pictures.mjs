@@ -121,10 +121,10 @@ writeFileSync(new URL("../src/pdf/pictures.js", import.meta.url), `// Generated 
 //
 // Tabler Icons, https://tabler.io/icons
 // MIT License. Copyright (c) 2020-2026 Paweł Kuna.
-// The full licence text is public/licenses/tabler-icons.txt.
+// The full license text is public/licenses/tabler-icons.txt.
 // Animals Tabler lacks are from Lucide ${lucidePkg.version}, https://lucide.dev
 // ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
-// The full licence text is public/licenses/lucide.txt.
+// The full license text is public/licenses/lucide.txt.
 // ${Object.keys(DRAWN).join(", ")}: drawn for Trace Press (scripts/pictures.mjs).
 // ${Object.keys(WITHOUT).join(", ")}: the Tabler icon without its face, with two ribs (scripts/pictures.mjs WITHOUT, WITH).
 export const PICTURES = {

@@ -37,9 +37,11 @@ test("every stroke gets a number, in writing order", () => {
 // Segments with no room for an arrow, as of 2026-09-29. Listed so that a
 // change which loses another arrow fails here rather than on a printed page.
 // b: the push-up is 0.5 long and its right-hand side is inside the bowl.
-// g, j: the hooks are small and turn clockwise, so the arrow falls inside.
+// j: the hook is small and turns clockwise, so the arrow falls inside.
 // w: the middle up-stroke has no clear spot between the two V's.
-const NO_ROOM = { b: ["1.2"], g: ["1.4"], j: ["1.2"], w: ["1.3"] };
+// g lost its entry 2026-11-28: its hook was redrawn to reach the descender
+// line, and the bigger hook has room for its arrow.
+const NO_ROOM = { b: ["1.2"], j: ["1.2"], w: ["1.3"] };
 
 test("only the known segments go without an arrow", () => {
   for (const [ch, glyph] of Object.entries(PRINT)) {

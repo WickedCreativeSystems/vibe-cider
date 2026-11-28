@@ -14,7 +14,7 @@ import { PT } from "../src/pdf/kdp.js";
 
 const GUIDE_IN = Number(process.env.GUIDE ?? 0.75); // ages 5–7 preset: headline to baseline
 const unit = (GUIDE_IN * PT) / 2; // one guide unit (baseline→midline) in points
-const INK = rgb(0.45, 0.45, 0.45); // well above KDP's 10% grey minimum
+const INK = rgb(0.45, 0.45, 0.45); // well above KDP's 10% gray minimum
 const LINE_W = 0.75; // KDP's minimum line weight
 
 const doc = await PDFDocument.create();

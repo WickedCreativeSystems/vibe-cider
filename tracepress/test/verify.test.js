@@ -34,7 +34,7 @@ const ask = (email, env = { STRIPE_KEY: "rk_test", PAY_LINK_ID: "plink_T" }) =>
   worker.fetch(new Request("https://x/api/verify", { method: "POST", body: JSON.stringify({ email }) }), env);
 
 // The Stripe account also takes payments for other products (2026-09-27), so
-// a paid session through any other link, or none, is not a licence.
+// a paid session through any other link, or none, is not a license.
 test("a payment for another product on the account is not an unlock", async () => {
   stubStripe([[session(2, "Shelf@Example.com", true, null)]], { exact: { "shelf@example.com": [session(1, "shelf@example.com", true, "plink_OTHER")] } });
   const res = await ask("shelf@example.com");

@@ -56,7 +56,7 @@ function fitLines(font, text, maxWidth, start, min, maxLines) {
   return { size: min, lines: wrap(font, text, maxWidth, min) };
 }
 
-// The back-cover text, if any: centred lines in the back panel, inside the
+// The back-cover text, if any: centered lines in the back panel, inside the
 // same inset as the front, from the top down, and never into the strip along
 // the bottom that holds KDP's barcode box (lower right, BARCODE_IN) and the
 // free cover's note (lower left). Blank lines start a new paragraph. It
@@ -131,7 +131,7 @@ export function layoutCover({ title = "My Letter Tracing Book", subtitle = "", a
   }
   const letters = ["A", "a"];
   // With pictures, the apple takes the card's right side: the picture, a
-  // gap, and its word under it, centred up and down. The letters get the rest.
+  // gap, and its word under it, centered up and down. The letters get the rest.
   const word = abc ? LETTER_WORDS.A : null;
   const pictures = [], words = [];
   let lettersRight = card.x + card.w, lineEnd = card.x + card.w * 0.96;

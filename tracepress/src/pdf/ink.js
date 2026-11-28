@@ -9,7 +9,7 @@ import { strokeArrows, strokeStarts } from "./arrows.js";
 import { cursiveRun } from "./cursive.js";
 import { DOT_R, FOOTER_PT, LABEL_PT, LINE_W, WATERMARK, labelRadius } from "./page.js";
 
-// Colours as [r, g, b] in 0..1.
+// Colors as [r, g, b] in 0..1.
 export const GREY = [0.45, 0.45, 0.45]; // far above KDP's 10% minimum
 export const BASE = [0.2, 0.2, 0.2];
 export const BLACK = [0, 0, 0];
@@ -30,7 +30,7 @@ export const TRACE = [0.7, 0.7, 0.7]; // cursive to write over: a 30% tint, KDP'
 //     (SVG paths, y down, on a 24-unit grid with (x, y) its top left: a
 //     picture from pictures.js; stroked `width` pt with round ends, not filled)
 //   { kind: "text", text, x, y, size, font: "bold" | "regular", color, align: "center" }
-//     (x is the centre; y the baseline)
+//     (x is the center; y the baseline)
 // `heavy` (the cover) thickens dots and arrows with the letter size; the
 // interior keeps its fixed weights.
 // `cursive` is the loaded cursive font (fontkit), needed for rows with runs.

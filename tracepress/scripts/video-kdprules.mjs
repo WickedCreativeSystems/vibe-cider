@@ -4,7 +4,7 @@
 // content streams, not from the constants that set them:
 //   lines  "a minimum thickness/weight of 0.75 point"  → thinnest `w` 0.75
 //   type   "Minimum font size: 7 points"               → smallest `Tf` 7
-//   grey   "a minimum grayscale fill of 10%"           → cursive trace 30% tint
+//   gray   "a minimum grayscale fill of 10%"           → cursive trace 30% tint
 // Scenes only, no live site: nothing here is counted as a visitor.
 //
 //   node scripts/video-kdprules.mjs  → public/video/kdprules-short.webm (1080x1920)
@@ -33,7 +33,7 @@ async function measure(file) {
     try { s = Buffer.from(decodePDFRawStream(obj).decode()).toString("latin1"); } catch { continue; }
     for (const x of s.matchAll(/([\d.]+) w\b/g)) m.line = Math.min(m.line, +x[1]);
     for (const x of s.matchAll(/\/\S+ ([\d.]+) Tf/g)) m.type = Math.min(m.type, +x[1]);
-    // Grey fills and strokes; white (1 1 1) is paper, not a tint.
+    // Gray fills and strokes; white (1 1 1) is paper, not a tint.
     for (const x of s.matchAll(/([\d.]+) \1 \1 (?:rg|RG)\b/g)) if (+x[1] < 1) m.tint = Math.min(m.tint, 1 - +x[1]);
   }
   return m;
@@ -71,7 +71,7 @@ const style = `body{margin:0;width:${W}px;height:${H}px;display:flex;flex-direct
 const scene = (body) => page.setContent(`<!doctype html><meta charset="utf-8"><style>${style}</style>${body}`);
 const SRC = `<small>Source: KDP help, "Paperback Submission Guidelines"</small>`;
 
-await scene(`<h2>Three numbers KDP sets<br>for every paperback interior</h2><p>A tracing book is all thin lines,<br>small numbers and light grey.<br>Trace Press books meet all three.</p>`);
+await scene(`<h2>Three numbers KDP sets<br>for every paperback interior</h2><p>A tracing book is all thin lines,<br>small numbers and light gray.<br>Trace Press books meet all three.</p>`);
 await wait(3800);
 
 await scene(`<div class="big">0.75 pt</div><p>thinnest line</p><q>give the lines a minimum<br>thickness/weight of 0.75 point</q>${SRC}`);
@@ -80,14 +80,14 @@ await wait(4200);
 await scene(`<div class="big">7 pt</div><p>smallest type</p><q>Minimum font size: 7 points</q>${SRC}`);
 await wait(4200);
 
-await scene(`<div class="big">10%</div><p>lightest grey fill</p><q>we recommend a minimum<br>grayscale fill of 10%</q>${SRC}`);
+await scene(`<div class="big">10%</div><p>lightest gray fill</p><q>we recommend a minimum<br>grayscale fill of 10%</q>${SRC}`);
 await wait(4000);
 
 await scene(`<h2>Read out of the free<br>Trace Press samples</h2>
   <table><tr><th></th><th>KDP</th><th>Sample</th></tr>
   <tr><td>Thinnest line</td><td>0.75 pt</td><td>${cursive.line} pt</td></tr>
   <tr><td>Smallest type</td><td>7 pt</td><td>${cursive.type} pt</td></tr>
-  <tr><td>Grey to trace over</td><td>10%</td><td>${pct(cursive.tint)}</td></tr></table>
+  <tr><td>Gray to trace over</td><td>10%</td><td>${pct(cursive.tint)}</td></tr></table>
   <div class="crop"><img src="${F}"></div>`);
 await wait(5600);
 

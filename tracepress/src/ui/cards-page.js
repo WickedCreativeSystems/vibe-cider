@@ -1,7 +1,7 @@
 // The sight word flash card page: pick a list (or type words, once
 // licensed), a card size, and whether each card has a copy to trace; see the
 // sheets as they print, download the PDF. Dolch's two lists are free with a
-// footer line; your own words and no footer come with the $19 licence.
+// footer line; your own words and no footer come with the $19 license.
 import { planCards, cardsInk, cleanWords, LISTS, PICTURE_SET, SHEETS, WORDS_MAX, OWN_BACK } from "../pdf/cards.js";
 import { getLicense as storedLicense, setLicense, verifyEmail, PRICE_LABEL } from "./license.js";
 import { pageSvg } from "./preview.js";
@@ -58,7 +58,7 @@ function show() {
   el.ownPlay.href = `/sight-word-matching-game${typed.length >= 2 ? `?words=${encodeURIComponent(typed.join(","))}` : ""}`;
   el.tier.textContent = getLicense()
     ? `Unlocked for ${getLicense().email}: your own words, and no footer line.`
-    : `Free: Dolch's two lists, with one footer line on each sheet. ${PRICE_LABEL} (the same Trace Press licence as the workbooks) adds your own words, up to ${WORDS_MAX}, and takes the footer off.`;
+    : `Free: Dolch's two lists, with one footer line on each sheet. ${PRICE_LABEL} (the same Trace Press license as the workbooks) adds your own words, up to ${WORDS_MAX}, and takes the footer off.`;
 }
 
 function showUnlock() {
@@ -129,7 +129,7 @@ el.download.addEventListener("click", async () => {
     px("cardsmade");
     el.status.textContent = `Downloaded: ${o.words.length * (o.pairs ? 2 : 1)} cards. Print at 100% ("Actual size"), not "Fit to page", so the cards come out at their size.`
       + (o.back ? " Print double-sided, flipping on either edge." : "")
-      + (o.licensed ? "" : ` Your own words, up to ${WORDS_MAX}, come with the ${PRICE_LABEL} licence: pick "Your own words" in the list.`);
+      + (o.licensed ? "" : ` Your own words, up to ${WORDS_MAX}, come with the ${PRICE_LABEL} license: pick "Your own words" in the list.`);
   } catch (err) {
     px("failed");
     el.status.textContent = `Could not make the PDF: ${err.message}. Reload the page and try again, or email ${SUPPORT}.`;

@@ -1,6 +1,6 @@
 // The kindergarten sheet pages (CVC words, count and trace): pick a line
 // size and US Letter or A4, page through the sheets as they print, download the PDF. Free with a
-// footer line; the $19 licence takes it off. <body data-kind> says which.
+// footer line; the $19 license takes it off. <body data-kind> says which.
 import { planCvc, planCount, sheetInk, PAPERS, SHEET_GUIDES } from "../pdf/sheets.js";
 import { GUIDES } from "../pdf/plan.js";
 import { getLicense, PRICE_LABEL } from "./license.js";
@@ -30,7 +30,7 @@ function show() {
   el.next.disabled = pageIndex >= pages.length - 1;
   el.tier.textContent = o.licensed
     ? `Unlocked for ${getLicense().email}: no footer line.`
-    : `Free, with one footer line on each page. The Trace Press licence (${PRICE_LABEL}, unlocked on the home page) takes it off.`;
+    : `Free, with one footer line on each page. The Trace Press license (${PRICE_LABEL}, unlocked on the home page) takes it off.`;
 }
 
 for (const c of [el.age, el.paper]) c.addEventListener("change", (e) => { if (e.isTrusted) px(`${KIND}touched`); show(); });

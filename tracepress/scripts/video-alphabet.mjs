@@ -63,7 +63,7 @@ await scene(`<h2>So how do you tell<br>g from q?</h2>
   <p>The tail.</p>`);
 await wait(4600);
 
-await scene(`<h2>To practise them:<br>a page for every letter</h2>
+await scene(`<h2>To practice them:<br>a page for every letter</h2>
   <div class="row">${card(G, "g")}${card(Q, "q")}</div>
   <p>Numbered start dots and stroke arrows,<br>then rows to trace. A to Z, also free.</p>`);
 await wait(4600);

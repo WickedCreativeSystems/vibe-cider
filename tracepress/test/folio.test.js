@@ -1,6 +1,6 @@
 // Page numbers: off by default; when on, every page but the front matter
 // carries its own number at the outside corner of the footer strip, inside
-// the content box's width, and clear of the free book's centred footer line
+// the content box's width, and clear of the free book's centered footer line
 // on every trim and bleed, measured in the real embedded font.
 import { test } from "node:test";
 import assert from "node:assert/strict";

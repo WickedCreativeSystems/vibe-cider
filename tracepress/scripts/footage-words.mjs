@@ -3,7 +3,7 @@
 // "Words to trace" box in one frame. The box starts with three words; type
 // one word the page has a picture for (rabbit) and the sheet redraws with the
 // word large, start dots and arrows, dotted rows, and an outline of a rabbit
-// to colour. Then download the PDF and show the page it
+// to color. Then download the PDF and show the page it
 // made, rendered from the file itself. Print letters only: the name tracing
 // clip of 17 October already shows the cursive switch.
 //

@@ -138,13 +138,13 @@ async function findPaid(request, env, link) {
   // this function return `ok: true` was for somebody to actually pay $19, so it
   // never had: a hundred test calls, every one of them an address with no
   // payment behind it, every one taking the 404 branch. The branch that hands
-  // out licences had never run. STRIPE_API is not set in production and there
+  // out licenses had never run. STRIPE_API is not set in production and there
   // is no code path that sets it from a request — it is a binding, so only
   // somebody who can deploy the Worker can point it anywhere.
   const api = env.STRIPE_API || "https://api.stripe.com";
   // The Stripe account takes payments for Puzzle Press, for Trace Press, and
   // (found 2026-09-27) a $59/month subscription for another product entirely.
-  // Only a payment through this product's own Payment Link is a licence, and
+  // Only a payment through this product's own Payment Link is a license, and
   // isPaidFor checks it on every session. Stripe also filters by link, but it
   // refuses payment_link together with customer_details ("You may only specify
   // one of these parameters", checked live 2026-09-27), so only the scan can

@@ -1,7 +1,7 @@
 // Preview pictures of the free samples, for the pages that offer them: a
 // worksheet page is chosen by looking, and "letter tracing worksheets" is an
 // image search as much as a web one. Page 1 of each PDF (or the page named),
-// 720px wide, reduced to 64 colours: the pages are black, grey, green and red.
+// 720px wide, reduced to 64 colors: the pages are black, gray, green and red.
 //
 //   node scripts/previews.mjs  → public/img/*.png
 import { execFileSync } from "node:child_process";

@@ -65,7 +65,7 @@ function paginate(items, guideIn, row, title, paper) {
 export function planCvc({ words = CVC, guideIn = 0.75, paper = "letter" } = {}) {
   return paginate(words, guideIn, (word, top, pitch, box, g) => {
     const unit = Math.min((g * 72) / 2, (pitch * 0.8) / 3);
-    const baseY = top - pitch / 2 - 0.5 * unit; // the row's ink centred in its band
+    const baseY = top - pitch / 2 - 0.5 * unit; // the row's ink centered in its band
     // A4 is 17pt narrower than Letter: a smaller picture and boxes keep room
     // after the traced word to write it.
     const pic = Math.min(pitch * 0.8, paper === "a4" ? 72 : 80);
