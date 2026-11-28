@@ -1,5 +1,5 @@
 app: Trace Press
-status: live — free printable tracing worksheets, flash cards and a matching game children play on screen; $19 one-time licence and two $3.50 holiday packs (Thanksgiving, Christmas), no sales yet. Six free sheets on Gumroad; posting daily on Bluesky (@bananapressdestiny.bsky.social) since 11-09, 3 followers so far (two of them people); the first visitor from a Bluesky post came 11-13, to the Thanksgiving worksheets. On 11-17 a visitor from GitHub (Algeria) made a workbook cover and was the first person shown the $19 licence box here; they left without buying
+status: live — free printable tracing worksheets, flash cards and a matching game children play on screen; $19 one-time license and a $3.50 Christmas pack, no sales yet. On 11-28 a kindergarten teacher who read the site called out its British spelling and uneven dotted g and e: both sites now use American spelling, and the dots on a, d, g, q and e are evenly spaced. Google keeps 3 of its 40 pages. Posting daily on Bluesky (@bananapressdestiny.bsky.social) since 11-09; one visitor so far from a post. On 11-17 a visitor from GitHub (Algeria) made a workbook cover and was the first person shown the $19 license box here; they left without buying
 url: https://tracepress.bananafest-destiny.com
 blurb: Printable handwriting and early-reading sheets made in the browser: name, letter and number tracing, cursive, sight word flash cards and a matching game, plus an A–Z tracing workbook licensed to sell on Amazon KDP.
 since: 2026-09-29
@@ -10,4 +10,4 @@ url: https://puzzlepress.bananafest-destiny.com
 blurb: Print-ready puzzle books for Amazon KDP — word search, sudoku, mazes, criss-cross fill-ins and themed crosswords, interior and cover, made entirely in the browser.
 since: 2026-09-10
 
-updated: 2026-11-18
+updated: 2026-11-28
