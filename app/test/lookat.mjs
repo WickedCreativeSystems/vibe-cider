@@ -7,7 +7,7 @@
 //
 // This takes the page at the moment a stranger meets the generator — the scroll
 // position where /px/tool fires — and writes a PNG per device, cold, no
-// licence, nothing typed. It asserts nothing. It exists so that "what does a
+// license, nothing typed. It asserts nothing. It exists so that "what does a
 // visitor actually see" has an answer that is a picture.
 //
 // Usage: node test/lookat.mjs [outdir] [path]

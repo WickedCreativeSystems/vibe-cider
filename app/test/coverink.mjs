@@ -97,14 +97,14 @@ for (const pageCount of [32, 66, 78, 80, 100, 300]) {
       const by1 = png.height - px(g.panelY + BARCODE_IN.margin * PT);
       const by0 = by1 - px(BARCODE_IN.h * PT);
       const inBarcode = darkestIn(png, { x0: bx0 + 1, y0: by0 + 1, x1: bx1 - 1, y1: by1 - 1 });
-      check(!inBarcode, `${label}: something is printed in the barcode area at ${inBarcode?.x},${inBarcode?.y} (grey ${inBarcode?.v})`);
+      check(!inBarcode, `${label}: something is printed in the barcode area at ${inBarcode?.x},${inBarcode?.y} (gray ${inBarcode?.v})`);
 
       // 2. Spine text only when KDP allows it (80 pages) AND it fits inside
       //    each fold with room to spare (g.spineTextFits — 100pp on cream,
       //    111 on white).
       //    Otherwise the spine must be a flat band: no glyphs, which show up
       //    as dark pixels on it. 80 pages is allowed but too narrow; 100 fits.
-      //    Since 2026-09-27 the spine is the cover's colour with white text, so
+      //    Since 2026-09-27 the spine is the cover's color with white text, so
       //    "text" is any pixel that differs from the band's own shade.
       const sx0 = px(g.spineX) + 2, sx1 = px(g.spineX + g.spine) - 2;
       if (sx1 > sx0) {
@@ -133,7 +133,7 @@ for (const trim of ["5x8", "8.5x11"]) {
     const by1 = png.height - px(g.panelY + BARCODE_IN.margin * PT);
     const by0 = by1 - px(BARCODE_IN.h * PT);
     const inBarcode = darkestIn(png, { x0: bx0 + 1, y0: by0 + 1, x1: bx1 - 1, y1: by1 - 1 });
-    check(!inBarcode, `${trim} ${licensed ? "paid" : "free"}: something is printed in the barcode area at ${inBarcode?.x},${inBarcode?.y} (grey ${inBarcode?.v})`);
+    check(!inBarcode, `${trim} ${licensed ? "paid" : "free"}: something is printed in the barcode area at ${inBarcode?.x},${inBarcode?.y} (gray ${inBarcode?.v})`);
   }
 }
 
@@ -142,7 +142,7 @@ for (const trim of ["5x8", "8.5x11"]) {
 //    At 100 DPI a pixel is 0.01", coarser than the whole question: laid out on
 //    exactly 0.0625", descenders measured 0.0624"-0.0634" from the fold, and
 //    this check passed. So crop just the spine, count a pixel as ink if it
-//    differs at all from the band (white text on colour since 09-27), and hold the renderer to its own promise —
+//    differs at all from the band (white text on color since 09-27), and hold the renderer to its own promise —
 //    SPINE_TEXT_IN, 1/64" further in than KDP's line — to within a pixel.
 //    "At least 0.0625"" alone passes text sitting exactly on the line. The
 //    figure is written out here, not imported, so zeroing the inset in

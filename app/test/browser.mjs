@@ -103,12 +103,12 @@ await page.waitForFunction(() => document.getElementById("unlockErr").textConten
 console.log("verify(nobody):", await page.textContent("#unlockErr"));
 await page.click("#closeDialog");
 
-// 2. Licensed: fake a licence record in localStorage, 60 puzzles, hard, 8.5x11, custom words.
+// 2. Licensed: fake a license record in localStorage, 60 puzzles, hard, 8.5x11, custom words.
 await page.evaluate(() => localStorage.setItem("puzzlepress.license", JSON.stringify({ email: "test@example.com", token: "dev", verifiedAt: Date.now() })));
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForSelector(".grid div");
 const tier = await page.textContent("#tier");
-if (!tier.includes("Unlocked")) throw new Error("licence not recognised: " + tier);
+if (!tier.includes("Unlocked")) throw new Error("license not recognized: " + tier);
 await page.selectOption("#trim", "8.5x11");
 await page.selectOption("#difficulty", "hard");
 await page.fill("#count", "60");

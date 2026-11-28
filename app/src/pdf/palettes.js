@@ -1,8 +1,8 @@
-// Cover colour sets, as plain hex so the page can show a swatch without
-// loading pdf-lib. cover.js turns them into PDF colours.
+// Cover color sets, as plain hex so the page can show a swatch without
+// loading pdf-lib. cover.js turns them into PDF colors.
 //
-// Puzzle books on Amazon sell on a colour you can see across a page of
-// thumbnails, so the wrap is one strong colour edge to edge. Each set is a
+// Puzzle books on Amazon sell on a color you can see across a page of
+// thumbnails, so the wrap is one strong color edge to edge. Each set is a
 // background dark enough to carry a white title, a deeper shade for the card's
 // shadow, and a bright accent for the answer highlight and the selling strip.
 // The title picks the set, so the same book always gets the same cover.

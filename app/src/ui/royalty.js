@@ -100,8 +100,8 @@ function update() {
       : freePages === 0 && cost.flatMax
         ? ` — this is the last page at the flat rate.`
         : cost.perPage
-          // Two decimals, trimmed: standard colour is 2.55¢ a page and groundwood
-          // 1.14¢, and one decimal printed them as 2.5¢ and 1.1¢. Standard colour
+          // Two decimals, trimmed: standard color is 2.55¢ a page and groundwood
+          // 1.14¢, and one decimal printed them as 2.5¢ and 1.1¢. Standard color
           // has no flat rate, so it has no "flat band" to be past.
           ? ` — ${cost.flatMax ? "past the flat band, each" : "each"} extra page costs ${+(cost.perPage * 100).toFixed(2)}¢.`
           : "");
@@ -110,7 +110,7 @@ function update() {
 
   // Under the minimum, not "a negative royalty": one cent below the minimum the
   // shortfall can be half a cent, which rounds to $0.00. An 8.5x11 premium
-  // colour book of 24 pages at $8.39 showed "You keep $0.00" and no warning,
+  // color book of 24 pages at $8.39 showed "You keep $0.00" and no warning,
   // and KDP refuses $8.39 (its floor is $4.20 / 0.5 = $8.40).
   if (r.royalty < 0 || list < r.minList) {
     el.warn.textContent = (r.royalty < 0

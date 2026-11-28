@@ -87,7 +87,7 @@ console.log(`hero ${encoded.w}x${encoded.h}: webp ${Math.round(Buffer.from(encod
 // Product Hunt asks for a square and recommends 240x240, but in the feed the
 // row is nearer 48px, and in a comment list smaller still. The first version
 // of this was a crop of a real printed page — which is what every other image
-// here is, and the right instinct — and at 48px it was a grey square. I put it
+// here is, and the right instinct — and at 48px it was a gray square. I put it
 // beside the name and tagline at 96, 64, 48 and 36px and looked: fifteen
 // letters across a 48px square is three pixels a letter. Photographic detail
 // cannot survive that, so this one is a drawn mark rather than product output.

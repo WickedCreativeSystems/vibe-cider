@@ -123,7 +123,7 @@ const TYPES = {
   crosswords: /crossword/i,
 };
 // A page about one type, or a word list, is allowed to talk about its own
-// subject without reciting the catalogue; the shared pages are not.
+// subject without reciting the catalog; the shared pages are not.
 const MUST_KNOW_ALL = [
   "public/index.html",
   "public/compare.html",

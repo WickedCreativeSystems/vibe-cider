@@ -9,7 +9,7 @@
 //
 // What it asserts:
 //
-//   1. The free tier is not painted in the error colours. `.tier` and
+//   1. The free tier is not painted in the error colors. `.tier` and
 //      `.warnings` both shipped as var(--warn-bg)/var(--warn) — the same amber
 //      the page uses for "your book is the wrong length for KDP" — and `.tier`
 //      only turns green once you have paid. So the palette told an unpaid
@@ -83,7 +83,7 @@ check(press.licensed === false, "a cold visitor sees the free tier, not the unlo
 // book, and the free tier is not one of them.
 check(
   press.tierBg !== press.warnBg,
-  `the free tier is not painted in the error colours (tier ${press.tierBg}, warnings ${press.warnBg})`,
+  `the free tier is not painted in the error colors (tier ${press.tierBg}, warnings ${press.warnBg})`,
 );
 
 const zoneText = press.zone.map((o) => o.t).join(" ");

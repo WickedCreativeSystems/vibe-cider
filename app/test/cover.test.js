@@ -195,7 +195,7 @@ test("spine text appears once it fits KDP's spine safe area, and not before", as
   assert.ok((await spineWords(111, "white")).includes("Search"));
 });
 
-test("the tool's cover colour choices are exactly the palettes the cover draws", async () => {
+test("the tool's cover color choices are exactly the palettes the cover draws", async () => {
   const { PALETTES, paletteFor } = await import("../src/pdf/cover.js");
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
   const select = html.match(/<select id="coverColour">([\s\S]*?)<\/select>/)[1];

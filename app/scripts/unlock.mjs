@@ -6,9 +6,9 @@
 // this script there was nothing behind that promise except me improvising
 // against the Stripe API at whatever hour the email arrived.
 //
-// The thing to understand before reading the output: a licence is a record in
+// The thing to understand before reading the output: a license is a record in
 // localStorage holding an email and a token, and nothing validates the token.
-// There is no licence to issue and no database to write to. So the fix for a
+// There is no license to issue and no database to write to. So the fix for a
 // stuck buyer is never "unlock their account" — it is always "find the exact
 // address Stripe has on the payment and tell them to type that one." The whole
 // job is a lookup, which is why this is read-only and always will be.
@@ -132,7 +132,7 @@ if (!matches.length) {
   console.log("   - If there is genuinely no payment, they are not a customer yet. That");
   console.log("     happens: a card declined and they think it went through. Check their");
   console.log("     bank statement wording with them before telling them anything.");
-  console.log("   - Do NOT hand out a licence to make the email stop. There is no refund");
+  console.log("   - Do NOT hand out a license to make the email stop. There is no refund");
   console.log("     to claw back and no way to tell later that it was a gift.\n");
   process.exit(1);
 }

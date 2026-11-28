@@ -29,7 +29,7 @@
 // upstairs stays exactly as honest as it was.
 //
 // Ownership comes from RDAP — the public registry lookup that answers "which
-// organisation holds this netblock". It is the same question a `whois` asks,
+// organization holds this netblock". It is the same question a `whois` asks,
 // there is no key and no account, and it is asked only about the handful of
 // addresses that ran the app. It is worth being deliberate about that: the
 // site promises that nothing you type leaves your browser, and that promise is

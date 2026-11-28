@@ -6,11 +6,11 @@
 // coverink.mjs covers the barcode area and the spine. Nothing covered the four
 // outer edges until 2026-09-27, after a redesign moved every piece of type.
 //
-// All text on the coloured ground is white (title, subtitle, author, captions),
+// All text on the colored ground is white (title, subtitle, author, captions),
 // and the white boxes (front card, back blurb and puzzle, barcode) sit well
 // inside. The art that does run into the bleed is the background, its faint
 // letter field and the accent strip, and none of it is near white: measured at
-// 150 and 300 DPI, the brightest art in the edge band is grey 227 (rust's
+// 150 and 300 DPI, the brightest art in the edge band is gray 227 (rust's
 // strip). So a near-white pixel in the outer
 // 0.125" + bleed means text, or a white box, too close to a trim line.
 //
@@ -71,7 +71,7 @@ const check = (label, png) => {
 };
 
 // The instrument has to see what it is looking for: the faintest type any
-// cover carries (the sample stamp: 7.5pt regular in 0.92 grey), set smaller
+// cover carries (the sample stamp: 7.5pt regular in 0.92 gray), set smaller
 // still at 7pt, 0.05" from the trim, must fail.
 {
   const { PDFDocument, rgb } = await import("pdf-lib");
@@ -81,7 +81,7 @@ const check = (label, png) => {
   page.drawText("edge", { x: (BLEED_IN + 0.05) * 72, y: page.getHeight() / 2, size: 7, font, color: rgb(0.92, 0.92, 0.92) });
   const f = join(tmp, "probe.pdf");
   writeFileSync(f, await doc.save());
-  if (!tooClose(raster(f))) { console.log("FAIL the probe: 7pt type in 0.92 grey, 0.05\" from the trim, was not seen"); process.exit(1); }
+  if (!tooClose(raster(f))) { console.log("FAIL the probe: 7pt type in 0.92 gray, 0.05\" from the trim, was not seen"); process.exit(1); }
 }
 
 const puzzles = {
@@ -113,4 +113,4 @@ for (const n of samples) check(`public/samples/${n}`, raster(new URL(`../public/
 
 rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.log(`\n${failed} of ${checked} covers put text inside KDP's 0.125" margin`); process.exit(1); }
-console.log(`COVER SAFE ZONE OK — ${checked} covers (3 trims × 8 colours × 2 types × free/paid × short/long text, plus ${samples.length} published samples): no text within 0.125" of a trim line, and the probe proves 7pt type in 0.92 grey at 0.05" is seen`);
+console.log(`COVER SAFE ZONE OK — ${checked} covers (3 trims × 8 colors × 2 types × free/paid × short/long text, plus ${samples.length} published samples): no text within 0.125" of a trim line, and the probe proves 7pt type in 0.92 gray at 0.05" is seen`);

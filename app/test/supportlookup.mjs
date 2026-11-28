@@ -44,7 +44,7 @@ const SESSIONS = [
     livemode: true, payment_link: LINK, payment_intent: "pi_SELF004", client_reference_id: "selftest-123",
   },
   // Another product on the same Stripe account (a ShelfCall subscription
-  // appeared in the live one 2026-09-27): paid, with an email, and no licence.
+  // appeared in the live one 2026-09-27): paid, with an email, and no license.
   {
     id: "cs_live_OTHERPRODUCT05", object: "checkout_session", created: 1757860000,
     amount_total: 5900, currency: "usd", status: "complete", payment_status: "paid", mode: "subscription",
@@ -141,18 +141,18 @@ check(/NOT Puzzle Press/.test(r.out), "names it as another product");
 check(/will NOT find this/.test(r.out), "says /api/verify will not match it");
 check(!/Reply with this:/.test(r.out), "and does not hand them an unlock");
 
-// 7. My own test runs must be labelled, or I will spend launch night reading
+// 7. My own test runs must be labeled, or I will spend launch night reading
 //    my own traffic as customers.
 console.log("\n7. my own tagged test runs");
 r = await run(["Self Test"]);
-check(/one of my own test runs/.test(r.out), "labelled as mine, not a customer");
+check(/one of my own test runs/.test(r.out), "labeled as mine, not a customer");
 
 // 8. Nothing found — the most common support case of all.
 console.log("\n8. nothing matches");
 r = await run(["nobody@nowhere.invalid"]);
 check(/Nothing matched/.test(r.out), "says so plainly");
 check(/forward it/.test(r.out), "asks for the receipt, which carries the session id");
-check(/Do NOT hand out a licence/.test(r.out), "and warns against gifting one to end the thread");
+check(/Do NOT hand out a license/.test(r.out), "and warns against gifting one to end the thread");
 check(r.code === 1, `exits non-zero so a script cannot mistake it for success (${r.code})`);
 
 // 9. It must never write to Stripe.

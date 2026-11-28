@@ -59,7 +59,7 @@ const settingsKey = (s) =>
   JSON.stringify([s.kind, s.trim, s.bleed, s.count, s.difficulty, s.wordsPerPuzzle, s.size, s.seed, s.largePrint,
     s.pools.map((p) => `${p.title}:${p.words.length}`)]);
 
-// A licence verified in this tab, kept in memory so a browser that refuses
+// A license verified in this tab, kept in memory so a browser that refuses
 // localStorage still gets what it paid for until the tab closes.
 let sessionLicense = null;
 const getLicense = () => storedLicense() ?? sessionLicense;
@@ -246,8 +246,8 @@ function settings() {
 
 // ---------- generate + preview ----------
 
-// The cover's colour, before the cover exists: a small swatch beside the
-// select, and the automatic option names the colour the title picks. Uses the
+// The cover's color, before the cover exists: a small swatch beside the
+// select, and the automatic option names the color the title picks. Uses the
 // hex-only palettes so the page does not load pdf-lib to show it.
 function paintSwatch(s) {
   const p = PALETTE_HEX[paletteIndex(s.title, s.coverColour)];
@@ -626,7 +626,7 @@ function refreshTier(note = "") {
     // Two links into the same dialog, because two different people read this
     // line. Somebody who has already paid — a new laptop, cleared storage, a
     // month later — saw only "Remove both — $19 one-time", which reads as
-    // being asked to pay a second time. The licence has always been the email
+    // being asked to pay a second time. The license has always been the email
     // and nothing else, but nothing on the page said where to type it.
     // "No sign-up" was true and lived twelve screens down, in a section below
     // the tool. The reason a stranger does not press an unfamiliar Download

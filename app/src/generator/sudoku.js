@@ -23,7 +23,7 @@ export const SUDOKU_SIZES = {
 // Printed sudoku books quote difficulty by how much is given away. These are
 // the bands the big publishers use, give or take a clue. Smaller grids carry
 // proportionally fewer — and even counts only: on a 4×4 or 6×6 there is no
-// centre cell, so symmetric digging removes clues two at a time.
+// center cell, so symmetric digging removes clues two at a time.
 export const SUDOKU_DIFFICULTY = {
   easy: { label: "Easy", givens: 40, givens6: 20, givens4: 10 },
   medium: { label: "Medium", givens: 32, givens6: 16, givens4: 8 },

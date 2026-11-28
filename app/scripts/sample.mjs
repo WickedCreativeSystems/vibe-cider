@@ -124,7 +124,7 @@ async function finishSample(bytes, meta) {
     const lead = "Sample cover, made free with Puzzle Press. Tap to make your own.";
     const url = "puzzlepress.bananafest-destiny.com";
     const urlSize = Math.min(9, (9 * (right - left)) / bold.widthOfTextAtSize(url, 9));
-    page.drawText(url, { x: left, y: base, size: urlSize, font: bold, color: rgb(1, 1, 1) }); // covers are a full colour since 09-27
+    page.drawText(url, { x: left, y: base, size: urlSize, font: bold, color: rgb(1, 1, 1) }); // covers are a full color since 09-27
     page.drawText(lead, { x: left, y: base + urlSize + 4, size: 7.5, font: regular, color: rgb(0.92, 0.92, 0.92) });
     if (regular.widthOfTextAtSize(lead, 7.5) > right - left) throw new Error(`${meta.trim} cover: the publisher line runs into the barcode box`);
     const { width: cw, height: ch } = page.getSize();

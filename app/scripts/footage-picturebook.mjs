@@ -1,6 +1,6 @@
-// Raw portrait footage for the house channel: the cover file for a colour
+// Raw portrait footage for the house channel: the cover file for a color
 // picture book. On the live spine calculator an 8.5 × 8.5 paperback in premium
-// colour has a 0.056" spine and a 17.306" × 8.750" full cover at 24 pages, and
+// color has a 0.056" spine and a 17.306" × 8.750" full cover at 24 pages, and
 // a 0.075" spine and a 17.325" × 8.750" cover at 32. KDP's own cover
 // calculator gives the same four figures (asked 2026-11-12).
 //

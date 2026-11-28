@@ -173,7 +173,7 @@ function centered(page, text, { x, w, y, size, font, color = BLACK }) {
   page.drawText(text, { x: x + (w - tw) / 2, y, size, font, color });
 }
 
-// "Puzzle 12" on the left, the list's name in grey on the right. The name can
+// "Puzzle 12" on the left, the list's name in gray on the right. The name can
 // be the buyer's own (up to 60 characters), which at 12pt runs past the
 // "Puzzle 12" and out through the left margin on every trim; it shrinks to
 // fit the space beside the number, and is cut short only past 8pt.
@@ -551,7 +551,7 @@ function drawMaze(page, F, maze, { x, top, side, path = null, bounds = null }) {
 
   if (path && path.length) {
     // The route is drawn first so the walls sit on top of it, and as a wide
-    // grey corridor rather than a hairline — on a six-to-a-page solutions
+    // gray corridor rather than a hairline — on a six-to-a-page solutions
     // sheet a thin light line is invisible, which makes the answer key
     // useless exactly where it is needed.
     for (let i = 1; i < path.length; i++) {
@@ -602,7 +602,7 @@ function drawSudokuPage(ctx, puzzle) {
   const headSize = 20;
   puzzleHeader(page, F, box, puzzle.index, puzzle.title, headSize, ctx.largePrint ? 16 : 12);
 
-  // Centre the grid in what is left of the page rather than hanging it from
+  // Center the grid in what is left of the page rather than hanging it from
   // the header with dead space underneath.
   const areaTop = box.y + box.h - headSize - 22;
   const areaBottom = box.y + 34;

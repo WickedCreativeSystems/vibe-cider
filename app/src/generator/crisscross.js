@@ -305,7 +305,7 @@ export function generateCrissCrossBook({ pools, count = 20, difficulty = "medium
   // the buyer is told.
   if (easier.length) {
     const kinds = [...new Set(easier)].join(", ");
-    warnings.push(`${easier.length} of ${count} puzzles came out easier than asked (${kinds}): these words would not interlock at the larger grid. Each one is labelled with its real level. A longer word list keeps them at the level you chose.`);
+    warnings.push(`${easier.length} of ${count} puzzles came out easier than asked (${kinds}): these words would not interlock at the larger grid. Each one is labeled with its real level. A longer word list keeps them at the level you chose.`);
   }
   if (failures.length) {
     warnings.push(

@@ -87,7 +87,7 @@ if (!/Buy now/i.test(normalBuy)) throw new Error("a normal visitor should still 
 await p.click("#closeDialog");
 
 // 6. And somebody who paid a month ago, on a laptop that has never seen this
-// site, can find the way in. The licence has always been just the email, but
+// site, can find the way in. The license has always been just the email, but
 // the only thing the page offered them read "Remove both — $19 one-time",
 // which is what being asked to pay twice looks like.
 if (!(await p.isVisible("#alreadyPaid"))) {

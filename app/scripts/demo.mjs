@@ -162,7 +162,7 @@ await shots.close();
 const gif = GIFEncoder();
 for (const { png, ms } of frames) {
   const { data, width, height } = PNG.sync.read(png);
-  // The app is flat colour and the PDF frames are near-monochrome, so a small
+  // The app is flat color and the PDF frames are near-monochrome, so a small
   // palette costs nothing visually and roughly halves the file. A landing page
   // should not ship a megabyte of GIF.
   const palette = quantize(data, 64);

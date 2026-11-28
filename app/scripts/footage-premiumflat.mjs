@@ -1,5 +1,5 @@
 // Raw portrait footage for the house channel: the flat printing price of a
-// short colour book. On the live royalty calculator an 8.5×11 premium colour
+// short color book. On the live royalty calculator an 8.5×11 premium color
 // paperback costs $4.20 to print at 24, 32 and 40 pages, and $4.36 at 42.
 // KDP's Amazon.com rates for large trim: 24-40 pages a flat $4.20, 42-828
 // pages $1.00 + $0.08 a page (read 2026-11-12).

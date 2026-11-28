@@ -44,8 +44,8 @@ export const PAPER = {
   // Not on KDP's help pages. Their cover calculator returns 0.235" of spine
   // at 100 pages and 1.946" at 828 (checked 2026-09-24): 0.00235 a page.
   groundwood: { label: "Black & white on groundwood paper", thickness: 0.00235 },
-  premiumColor: { label: "Premium colour", thickness: 0.002347 },
-  standardColor: { label: "Standard colour", thickness: 0.002252 },
+  premiumColor: { label: "Premium color", thickness: 0.002347 },
+  standardColor: { label: "Standard color", thickness: 0.002252 },
 };
 
 export function spineWidthInches(pageCount, paper = "cream") {

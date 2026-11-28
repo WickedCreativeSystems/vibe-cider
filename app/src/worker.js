@@ -162,7 +162,7 @@ async function verify(request, env) {
   // this function return `ok: true` was for somebody to actually pay $19, so it
   // never had: a hundred test calls, every one of them an address with no
   // payment behind it, every one taking the 404 branch. The branch that hands
-  // out licences had never run. STRIPE_API is not set in production and there
+  // out licenses had never run. STRIPE_API is not set in production and there
   // is no code path that sets it from a request — it is a binding, so only
   // somebody who can deploy the Worker can point it anywhere.
   const api = env.STRIPE_API || "https://api.stripe.com";
@@ -170,7 +170,7 @@ async function verify(request, env) {
   // subscription for another product (success URL app.shelfcall.com) turned
   // up in it. Until then any paid session with the buyer's email unlocked
   // this app, so paying for that product would have unlocked this one too.
-  // Only a payment through this product's own Payment Link is a licence, and
+  // Only a payment through this product's own Payment Link is a license, and
   // isPaidFor checks it on every session. Stripe also filters by link, but it
   // refuses payment_link together with customer_details ("You may only specify
   // one of these parameters", checked live 2026-09-27), so only the scan can

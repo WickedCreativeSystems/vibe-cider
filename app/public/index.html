@@ -68,8 +68,8 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
   fieldset { border: 0; padding: 0; margin: 0 0 18px; }
   legend { font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
-  .colour-pick { display: flex; gap: 10px; align-items: center; }
-  .colour-pick select { flex: 1; min-width: 0; }
+  .color-pick { display: flex; gap: 10px; align-items: center; }
+  .color-pick select { flex: 1; min-width: 0; }
   .swatch { flex: none; width: 28px; height: 40px; border-radius: 2px; position: relative; overflow: hidden; box-shadow: 2px 2px 0 var(--sw-deep, #0a3f45); background: var(--sw-bg, #12707a); }
   .swatch i { position: absolute; left: 0; right: 0; bottom: 6px; height: 7px; background: var(--sw-accent, #ffc93c); }
   .swatch::before { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; height: 3px; background: #fff; box-shadow: 0 5px 0 #fff; }
@@ -114,7 +114,7 @@
      var(--warn-bg)/var(--warn) — byte-identical to .warnings below, the amber
      the page uses for "your book is the wrong length for KDP" — and only went
      green once you had paid. So the two lines under the Download button told an
-     unpaid visitor, in the site's own colour language, that they were in a bad
+     unpaid visitor, in the site's own color language, that they were in a bad
      state, at the exact step the 2026-09-22 beacons say everybody stops.
      Neutral now. Amber means something is wrong with your book and nothing
      else. */
@@ -385,7 +385,7 @@
            the worst about it, and somebody who wants a fifth sample scrolls. -->
       <!-- 2026-09-23: this said "watermarked", in both lengths, and so did the
            thumb bar. The word is true and it is the wrong word. What the free
-           book actually carries is one 7pt grey line centred in the footer of
+           book actually carries is one 7pt gray line centered in the footer of
            each page (render.js:139) — not a stamp across the artwork, which is
            what a KDP publisher pictures when they read "watermarked", and what
            they would correctly refuse to spend a click on. The pricing section
@@ -449,8 +449,8 @@
           <label for="ink">Ink</label>
           <select id="ink">
             <option value="black" selected>Black ink (usual)</option>
-            <option value="premiumColor">Premium colour</option>
-            <option value="standardColor">Standard colour</option>
+            <option value="premiumColor">Premium color</option>
+            <option value="standardColor">Standard color</option>
             <option value="groundwood">Groundwood, black</option>
           </select>
         </div>
@@ -460,11 +460,11 @@
         <option value="cream" selected>Cream paper, black ink (usual)</option>
         <option value="white">White paper, black ink</option>
         <option value="groundwood">Groundwood paper, black ink</option>
-        <option value="premiumColor">Premium colour</option>
-        <option value="standardColor">Standard colour</option>
+        <option value="premiumColor">Premium color</option>
+        <option value="standardColor">Standard color</option>
       </select>
-      <label for="coverColour">Cover colour</label>
-      <div class="colour-pick">
+      <label for="coverColour">Cover color</label>
+      <div class="color-pick">
       <select id="coverColour">
         <option value="" selected>From your title</option>
         <option value="teal">Teal</option>
@@ -589,7 +589,7 @@ cherry"></textarea>
     <img src="demo.gif" width="900" height="620" alt="Building a word search book and its cover, then switching to sudoku, mazes, criss-cross fill-ins and crosswords, with pages from each finished PDF" loading="lazy"
          style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(20,30,50,.10)">
     <p class="sub" style="margin:14px auto 0"><a href="https://www.youtube.com/watch?v=ph6q2ih6cBs" target="_blank" rel="noopener">Watch it in real time on YouTube (60 seconds, no narration)</a> — the same book, nothing sped up.</p>
-    <p class="sub" style="margin:14px auto 0">For Christmas: <a href="/?kind=wordsearch&amp;largePrint=1&amp;theme=christmas#tool">a large-print Christmas word search book</a>, from the <a href="/word-lists/christmas">Christmas word list</a>. If you tick KDP's low-content box, its review takes 3 to 4 weeks, so submit by <strong>Friday 27 November</strong>, four weeks before 25 December, to be on sale by Christmas. Without the box, KDP says a book takes 3 business days to go live, so for 25 December submit by about <strong>Friday 18 December</strong>. For a children&rsquo;s Christmas book, the same maker has free <a href="https://tracepress.bananafest-destiny.com/christmas-tracing-worksheets">Christmas tracing worksheets</a>.</p>
+    <p class="sub" style="margin:14px auto 0">For Christmas: <a href="/?kind=wordsearch&amp;largePrint=1&amp;theme=christmas#tool">a large-print Christmas word search book</a>, from the <a href="/word-lists/christmas">Christmas word list</a>. KDP says a book takes 3 business days to go live, so for 25 December submit by about <strong>Friday 18 December</strong>. For a children&rsquo;s Christmas book, the same maker has free <a href="https://tracepress.bananafest-destiny.com/christmas-tracing-worksheets">Christmas tracing worksheets</a>.</p>
   </div>
 </section>
 
@@ -622,9 +622,9 @@ cherry"></textarea>
     <figure class="cover-row">
       <picture>
         <source srcset="cover-row.webp" type="image/webp">
-        <img src="cover-row.jpg" width="1200" height="390" alt="Five front covers made by Puzzle Press: a word search, a sudoku book, a large print word search, a crossword book and a maze book, each with a bold two-colour title, a puzzle-count sticker, one of its own puzzles and a strip reading puzzles and solutions included" loading="lazy" decoding="async">
+        <img src="cover-row.jpg" width="1200" height="390" alt="Five front covers made by Puzzle Press: a word search, a sudoku book, a large print word search, a crossword book and a maze book, each with a bold two-color title, a puzzle-count sticker, one of its own puzzles and a strip reading puzzles and solutions included" loading="lazy" decoding="async">
       </picture>
-      <figcaption>Covers from the free samples, as a paid cover comes out: the colour is picked from your title, or choose one. Open the full wraps: <a href="samples/sample-cover-6x9.pdf" target="_blank" rel="noopener">word search</a> · <a href="samples/sample-sudoku-cover-6x9.pdf" target="_blank" rel="noopener">sudoku</a> · <a href="samples/sample-large-print-cover-8.5x11.pdf" target="_blank" rel="noopener">large print</a> · <a href="samples/sample-crossword-cover-6x9.pdf" target="_blank" rel="noopener">crossword</a> · <a href="samples/sample-maze-cover-6x9.pdf" target="_blank" rel="noopener">maze</a></figcaption>
+      <figcaption>Covers from the free samples, as a paid cover comes out: the color is picked from your title, or choose one. Open the full wraps: <a href="samples/sample-cover-6x9.pdf" target="_blank" rel="noopener">word search</a> · <a href="samples/sample-sudoku-cover-6x9.pdf" target="_blank" rel="noopener">sudoku</a> · <a href="samples/sample-large-print-cover-8.5x11.pdf" target="_blank" rel="noopener">large print</a> · <a href="samples/sample-crossword-cover-6x9.pdf" target="_blank" rel="noopener">crossword</a> · <a href="samples/sample-maze-cover-6x9.pdf" target="_blank" rel="noopener">maze</a></figcaption>
     </figure>
   </div>
 </section>
@@ -723,17 +723,17 @@ cherry"></textarea>
     <details class="faq"><summary>What if I pay and it is not what I expected?</summary>
       <p>Email support@bananafest-destiny.com within 30 days from the address you paid with and you get a refund, no questions asked. Before that, though: the free version makes the whole book — every puzzle, the solutions and the cover — so you can check the output on your own words, at your own trim size, before paying anything. The $19 removes the PREVIEW mark from the cover and changes nothing else.</p></details>
     <details class="faq"><summary>I paid already. How do I unlock on another computer?</summary>
-      <p>Open the tool and choose <strong>Already paid? Unlock</strong> next to the price, then enter the same email you paid with. That is the whole licence — there is no account and no password, so it works on every machine you use, for as long as the payment exists. You never pay twice. If the email is refused, it is almost always a different address from the one on your Stripe receipt; email <a href="mailto:support@bananafest-destiny.com">support@bananafest-destiny.com</a> and we will unlock it by hand.</p></details>
+      <p>Open the tool and choose <strong>Already paid? Unlock</strong> next to the price, then enter the same email you paid with. That is the whole license — there is no account and no password, so it works on every machine you use, for as long as the payment exists. You never pay twice. If the email is refused, it is almost always a different address from the one on your Stripe receipt; email <a href="mailto:support@bananafest-destiny.com">support@bananafest-destiny.com</a> and we will unlock it by hand.</p></details>
     <details class="faq"><summary>Can I sell the books I make?</summary>
       <p>Yes. Books you generate are yours — publish them, sell them, give them away. We claim no rights to the output and take no royalty on it.</p></details>
     <details class="faq"><summary>Does it make the cover too?</summary>
-      <p>Yes — a full wrap with back cover, spine and front on one PDF, sized from the page count of the interior it just made. The front puts your title on a colour picked from it (or one of eight you choose) over a puzzle from the book; the back carries your blurb and a second puzzle from inside, unsolved. You can generate the cover of your own book for free and look at it; it comes marked PREVIEW until you pay. Spine width is page count times paper thickness, which is why the paper setting matters. KDP only allows text on the spine from 80 pages up, so shorter books get a blank one — and it stays blank until the spine is wide enough for type to sit inside KDP’s spine safe area, 0.0625" in from each fold, with 1/64" to spare: 100 pages on cream paper, 111 on white. The barcode area on the back is left clear.</p></details>
+      <p>Yes — a full wrap with back cover, spine and front on one PDF, sized from the page count of the interior it just made. The front puts your title on a color picked from it (or one of eight you choose) over a puzzle from the book; the back carries your blurb and a second puzzle from inside, unsolved. You can generate the cover of your own book for free and look at it; it comes marked PREVIEW until you pay. Spine width is page count times paper thickness, which is why the paper setting matters. KDP only allows text on the spine from 80 pages up, so shorter books get a blank one — and it stays blank until the spine is wide enough for type to sit inside KDP’s spine safe area, 0.0625" in from each fold, with 1/64" to spare: 100 pages on cream paper, 111 on white. The barcode area on the back is left clear.</p></details>
     <details class="faq"><summary>How many puzzles should a book have?</summary>
       <p>At 6×9, anything from 13 to 88 puzzles costs the same to print: KDP needs at least 24 pages, and charges one flat price up to 110. That assumes six answer grids to a page. A word search grid 21 or 22 letters across gets four, which brings the top down to 82, and a wider one gets two (11 to 68), so the answers stay at KDP's 7pt minimum. The page count beside the preview is always your own book's. Every book ends with four ruled Notes pages — five when one more is needed to make the page count even — and they count towards it. Watch the royalty line as you add puzzles — every page costs about a penny to print, so a longer book is not automatically a better one.</p></details>
     <details class="faq"><summary>Does anything I type get uploaded?</summary>
       <p>No. Puzzles and PDFs are built entirely in your browser. Your titles, author name and word lists are never sent to a server — the only thing that ever leaves your machine is the email you enter to unlock, which is checked against Stripe.</p></details>
     <details class="faq"><summary>What if I lose the file?</summary>
-      <p>Generate it again. Each book has a book code shown in the settings — put the same code and settings back in and you get the identical book, every puzzle in the same order. You do not have to write the code down: it is saved in the PDF's own properties (open the file and look at Document Properties → Subject), where it is labelled <em>seed</em>, along with the type, count, difficulty and themes that made it. On a free book the same line is also printed small on the copyright page; a paid book keeps its pages clean.</p></details>
+      <p>Generate it again. Each book has a book code shown in the settings — put the same code and settings back in and you get the identical book, every puzzle in the same order. You do not have to write the code down: it is saved in the PDF's own properties (open the file and look at Document Properties → Subject), where it is labeled <em>seed</em>, along with the type, count, difficulty and themes that made it. On a free book the same line is also printed small on the copyright page; a paid book keeps its pages clean.</p></details>
   </div>
 </section>
 
@@ -811,7 +811,7 @@ cherry"></textarea>
         { "@type": "Question", "name": "Do I need bleed?", "acceptedAnswer": { "@type": "Answer", "text": "Only if artwork runs off the edge of the page. A plain puzzle book does not need bleed." } },
         { "@type": "Question", "name": "What if I pay and it is not what I expected?", "acceptedAnswer": { "@type": "Answer", "text": "Email support@bananafest-destiny.com within 30 days from the address you paid with for a refund, no questions asked. The free version makes the whole book first, so you can check the output before paying." } },
         { "@type": "Question", "name": "Can I sell the books I make?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Books you generate are yours to publish and sell. Puzzle Press claims no rights to the output and takes no royalty." } },
-        { "@type": "Question", "name": "Does it make the cover too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, a full wrap with back cover, spine and front on one PDF, sized from the page count of the interior. The front shows your title and a puzzle from the book on a colour picked from the title, or one of eight; the back shows your blurb and a second puzzle. Spine width is page count times paper thickness. KDP allows spine text only from 79 pages up." } },
+        { "@type": "Question", "name": "Does it make the cover too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, a full wrap with back cover, spine and front on one PDF, sized from the page count of the interior. The front shows your title and a puzzle from the book on a color picked from the title, or one of eight; the back shows your blurb and a second puzzle. Spine width is page count times paper thickness. KDP allows spine text only from 79 pages up." } },
         { "@type": "Question", "name": "Does anything I type get uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. Puzzles and PDFs are built entirely in your browser. The only thing that leaves your machine is the email you enter to unlock." } }
       ]
     }

@@ -117,7 +117,7 @@ const pages = {
 
   <section class="prose">
     <h2>Solutions</h2>
-    <p>Filled grids, ${fits} to a page at 6 × 9, each labelled with its puzzle number and grade, after a "Solutions" divider. Large enough to read; small enough that a 100-puzzle book stays at ${planPages(100, solutionsPerPageFor(100, fits)).total} pages.</p>
+    <p>Filled grids, ${fits} to a page at 6 × 9, each labeled with its puzzle number and grade, after a "Solutions" divider. Large enough to read; small enough that a 100-puzzle book stays at ${planPages(100, solutionsPerPageFor(100, fits)).total} pages.</p>
   </section>
 
   <section class="prose">
@@ -141,7 +141,7 @@ const pages = {
   <section class="prose">
     <h2>What "perfect maze" means, and why it matters</h2>
     <p>A perfect maze has exactly one path between any two points — one way in, one way out, no loops and no sealed-off pockets. That is what makes it satisfying to solve and what makes the answer key correct: there is exactly one route to draw. Mazes made by hand, or by generators that punch random openings, often have two routes (so the printed solution looks wrong) or unreachable areas (which look like a printing error).</p>
-    <p>Puzzle Press carves each maze as a spanning tree of the grid, which is perfect by definition. Entrance top-left, exit bottom-right, and the solution is the unique path between them — printed at the back as a wide grey corridor over the maze, easy to read at ${fits} to a page.</p>
+    <p>Puzzle Press carves each maze as a spanning tree of the grid, which is perfect by definition. Entrance top-left, exit bottom-right, and the solution is the unique path between them — printed at the back as a wide gray corridor over the maze, easy to read at ${fits} to a page.</p>
   </section>
 
   <section class="prose">

@@ -535,7 +535,7 @@ try {
   // `unlock` is a press of "Already paid? Unlock", not a refusal. On 09-30 this
   // line read "already paid, locked out 2" and sent me hunting for a stranded
   // buyer; the edge log showed both presses followed by a /api/verify that
-  // answered 200, which is a licence handed out (no payment found is 404,
+  // answered 200, which is a license handed out (no payment found is 404,
   // throttled 429, Stripe down 502). So the outcome is read from the status.
   // This machine's calls are left out: on 10-05 the line read "9 refused",
   // and all 9 were test/browser.mjs runs from here, not a stuck buyer.
@@ -629,7 +629,7 @@ try {
   const clicked = (re) => peopleWhere((paths) => [...paths].some((p) => re.test(p)) && [...paths].some((p) => /^\/px\/|^\/fonts\/.*\.ttf$/.test(p)));
   const clickedDownload = clicked(/^\/js\/render-/);
   // .ttf only: /fonts/ also holds LICENSE.txt now, and a crawler fetching a
-  // licence file is not a person making a book.
+  // license file is not a person making a book.
   //
   // Undercounts by design: a second book in the same session re-uses cached
   // fonts. So fonts>0 proves a PDF was built, fonts==0 alongside a click proves

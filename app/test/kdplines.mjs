@@ -13,7 +13,7 @@
 //     learned to step down by grid size. Anything under 7pt FAILS. The typed
 //     30×30 book is here because the defaults alone never reach the limit.
 //   Grayscale fill — "we recommend a minimum grayscale fill of 10%". Checked:
-//     any fill lighter than 10% grey that is not white fails.
+//     any fill lighter than 10% gray that is not white fails.
 //
 // Run: node test/kdplines.mjs
 import { readFileSync } from "node:fs";
@@ -48,7 +48,7 @@ for (const trim of (process.env.TRIMS?.split(",") ?? Object.keys(TRIMS))) for (c
   const recipe = licensed ? undefined : "Word search · 20 puzzles · graded · Halloween, Garden & Nature, Ocean Life · seed a1b2c3 · puzzlepress.bananafest-destiny.com";
   const bytes = await renderBook(book, { title: "Audit", author: "A", trim, licensed, recipe, largePrint: lp, fonts });
   const pdf = await PDFDocument.load(bytes);
-  const w = new Map(), tf = new Map(), grey = new Map();
+  const w = new Map(), tf = new Map(), gray = new Map();
   pdf.getPages().forEach((p, i) => {
     let cs = p.node.Contents(); const arr = cs instanceof PDFArray ? cs.asArray() : [cs];
     for (const ref of arr) {
@@ -56,16 +56,16 @@ for (const trim of (process.env.TRIMS?.split(",") ?? Object.keys(TRIMS))) for (c
       const s = Buffer.from(st instanceof PDFRawStream ? decodePDFRawStream(st).decode() : st.getContents()).toString("latin1");
       for (const m of s.matchAll(/([\d.]+) w\b/g)) { const v = +m[1]; w.set(v, (w.get(v) || 0) + 1); }
       for (const m of s.matchAll(/ ([\d.]+) Tf\b/g)) { const v = +m[1]; if (!tf.has(v)) tf.set(v, `p${i+1}`); }
-      for (const m of s.matchAll(/([\d.]+) ([\d.]+) ([\d.]+) (rg|RG)\b/g)) { const [r,g,b]=[+m[1],+m[2],+m[3]]; const k = 1 - (0.299*r+0.587*g+0.114*b); const key=`${(k*100).toFixed(0)}%${m[4]==="rg"?"fill":"stroke"}`; if (k > 0.005 && k < 0.10) grey.set(key,(grey.get(key)||0)+1); }
+      for (const m of s.matchAll(/([\d.]+) ([\d.]+) ([\d.]+) (rg|RG)\b/g)) { const [r,g,b]=[+m[1],+m[2],+m[3]]; const k = 1 - (0.299*r+0.587*g+0.114*b); const key=`${(k*100).toFixed(0)}%${m[4]==="rg"?"fill":"stroke"}`; if (k > 0.005 && k < 0.10) gray.set(key,(gray.get(key)||0)+1); }
     }
   });
   const thin = [...w].filter(([v]) => v < 0.75 && v > 0).map(([v, n]) => `${+v.toFixed(3)}×${n}`);
   const small = [...tf].filter(([v]) => v < 6.995).map(([v, p]) => `${+v.toFixed(2)}@${p}`);
   const label = `${trim} ${name}${lp ? " large print" : ""}${licensed ? "" : " free"}`;
   if (thin.length) { failed++; console.log(`FAIL ${label}: lines under 0.75pt: ${thin.join(" ")}`); }
-  if (grey.size) { failed++; console.log(`FAIL ${label}: fills under 10% grey: ${[...grey].map(([k, n]) => `${k}×${n}`).join(" ")}`); }
+  if (gray.size) { failed++; console.log(`FAIL ${label}: fills under 10% gray: ${[...gray].map(([k, n]) => `${k}×${n}`).join(" ")}`); }
   if (small.length) { failed++; console.log(`FAIL ${label}: type under 7pt: ${small.join(" ")}`); }
 }
 
 if (failed) { console.log(`\n${failed} problem(s)`); process.exit(1); }
-console.log("KDP LINES OK — every line at least 0.75pt, all type at least 7pt and every grey fill at least 10%, every book type × every trim");
+console.log("KDP LINES OK — every line at least 0.75pt, all type at least 7pt and every gray fill at least 10%, every book type × every trim");

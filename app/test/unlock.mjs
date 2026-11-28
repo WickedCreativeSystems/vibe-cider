@@ -1,4 +1,4 @@
-// The branches of /api/verify that hand out a licence, run against a fake
+// The branches of /api/verify that hand out a license, run against a fake
 // Stripe.
 //
 // test/purchase.mjs proves the same path end to end by actually paying, and it
@@ -159,7 +159,7 @@ const verify = async (email, ip = `10.0.0.${++ipSeq}`) => {
 };
 
 // 1. The ordinary buyer: typed exactly what they typed at checkout. One call
-//    to Stripe, a licence back, and the token names the session that paid.
+//    to Stripe, a license back, and the token names the session that paid.
 console.log("1. exact match");
 SESSIONS = [session(1, "buyer@example.com")];
 let r = await verify("buyer@example.com");
@@ -195,7 +195,7 @@ check(/No completed payment/.test(r.body.error || ""), "and told to check the re
 
 // 3b. The Stripe account also takes payments for other products (a ShelfCall
 //     subscription appeared in it 2026-09-27). Paying for one of those is not
-//     a Puzzle Press licence. The exact filter finds the session, because
+//     a Puzzle Press license. The exact filter finds the session, because
 //     Stripe cannot filter by email and link at once, so the Worker has to
 //     refuse it itself.
 console.log("\n3b. paid, but for another product on the same Stripe account");
@@ -287,7 +287,7 @@ check(!err, `the dialog closes without an error (${err || "none"})`);
 const tier = (await page.textContent("#tier")).trim();
 check(/Unlocked/.test(tier), `the tier line says so: ${tier.slice(0, 70)}`);
 const stored = await page.evaluate(() => localStorage.getItem("puzzlepress.license"));
-check(/"token":"stripe:cs_live_/.test(stored || ""), `the licence is stored (${String(stored).slice(0, 70)})`);
+check(/"token":"stripe:cs_live_/.test(stored || ""), `the license is stored (${String(stored).slice(0, 70)})`);
 
 await page.fill("#count", "2");
 [dl] = await Promise.all([page.waitForEvent("download", { timeout: 180000 }), page.click("#download")]);
@@ -339,4 +339,4 @@ stop();
 
 console.log("");
 if (failed) { console.log(`${failed} check(s) failed`); process.exit(1); }
-console.log("UNLOCK OK — every branch that hands out a licence has now run");
+console.log("UNLOCK OK — every branch that hands out a license has now run");

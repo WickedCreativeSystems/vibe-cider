@@ -26,7 +26,7 @@ test("large trim black ink: flat 2.84 to 110 pages, then 1.00 + 0.017 a page", (
   assert.equal(printingCost({ trim: "8.5x11", pages: 200, ink: "black" }).cost, 4.4);
 });
 
-test("colour rates differ by trim", () => {
+test("color rates differ by trim", () => {
   assert.equal(printingCost({ trim: "6x9", pages: 100, ink: "premiumColor" }).cost, 7.5);
   assert.equal(printingCost({ trim: "8.5x11", pages: 100, ink: "premiumColor" }).cost, 9.0);
   assert.equal(printingCost({ trim: "6x9", pages: 100, ink: "standardColor" }).cost, 3.55);
@@ -78,11 +78,11 @@ test("one cent under the minimum rounds to a zero royalty, and is still under th
   assert.ok(!(8.4 < ok.minList), "the minimum itself is allowed");
 });
 
-// KDP's Paperback Printing Cost page (checked 2026-09-24) prints premium colour
+// KDP's Paperback Printing Cost page (checked 2026-09-24) prints premium color
 // on large trim from 24 pages, flat 4.20 USD to 40 pages. This table had it
-// starting at 42 with no flat band, so a 24-40 page 8.5x11 colour book came
+// starting at 42 with no flat band, so a 24-40 page 8.5x11 color book came
 // back as "not printable".
-test("large trim premium colour: flat 4.20 from 24 to 40 pages, then 1.00 + 0.08 a page", () => {
+test("large trim premium color: flat 4.20 from 24 to 40 pages, then 1.00 + 0.08 a page", () => {
   assert.equal(printingCost({ trim: "8.5x11", pages: 24, ink: "premiumColor" }).cost, 4.2);
   assert.equal(printingCost({ trim: "8.5x11", pages: 40, ink: "premiumColor" }).cost, 4.2);
   assert.equal(printingCost({ trim: "8.5x11", pages: 42, ink: "premiumColor" }).cost, 4.36);

@@ -115,7 +115,7 @@ check(/\$19/.test(foldText), "the price is above the fold");
 // What the free tier costs you has to be above the fold. This used to grep for
 // the word "watermark", which was the copy at the time and is no longer: the
 // hero now names the actual mark, one small line in each page footer, because
-// "watermarked" made a 7pt grey footer sound like a stamp across the artwork.
+// "watermarked" made a 7pt gray footer sound like a stamp across the artwork.
 // Assert the substance — that the free terms are stated up here at all — so the
 // next rewording does not have to fight the test that was guarding the idea.
 check(/free/i.test(foldText) && /(unmarked|PREVIEW)/.test(foldText), "what you get for free is above the fold");

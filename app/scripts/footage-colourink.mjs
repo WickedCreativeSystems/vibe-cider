@@ -1,14 +1,14 @@
-// Raw portrait footage for the house channel: standard colour against premium
-// colour. On the live royalty calculator a 6×9, 100-page book at $12.99 costs
-// $3.55 to print and keeps $4.24 a copy in standard colour; in premium colour
+// Raw portrait footage for the house channel: standard color against premium
+// color. On the live royalty calculator a 6×9, 100-page book at $12.99 costs
+// $3.55 to print and keeps $4.24 a copy in standard color; in premium color
 // it costs $7.50 and keeps $0.29. KDP's Amazon.com rates: $1.00 + $0.0255 a
 // page for standard, $1.00 + $0.065 a page for premium (read 2026-11-12).
 //
 //   FFMPEG=/path/to/ffmpeg node scripts/footage-colourink.mjs
-//     → public/media/kdp-standard-vs-premium-colour-cost.mp4 (the .json beside it is hand-written)
+//     → public/media/kdp-standard-vs-premium-color-cost.mp4 (the .json beside it is hand-written)
 import { shoot } from "./footage-lib.mjs";
 
-await shoot("kdp-standard-vs-premium-colour-cost", async ({ page, wait, tap, start }) => {
+await shoot("kdp-standard-vs-premium-color-cost", async ({ page, wait, tap, start }) => {
   await page.goto("https://puzzlepress.bananafest-destiny.com/royalty-calculator", { waitUntil: "networkidle" });
   await page.selectOption("#trim", "6x9");
   await page.fill("#pages", "100");

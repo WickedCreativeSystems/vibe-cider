@@ -29,8 +29,8 @@ export {
 const INK = rgb(0.09, 0.16, 0.29);
 const PAPER_BG = rgb(0.96, 0.965, 0.975);
 const WHITE = rgb(1, 1, 1);
-// Highlighter colours for answers marked on the front, after the covers that
-// sell in this category: found words ringed in several bright colours, not one.
+// Highlighter colors for answers marked on the front, after the covers that
+// sell in this category: found words ringed in several bright colors, not one.
 // The palette's own accent goes first; these follow.
 const MARKERS = ["#ff7eb6", "#7ee081", "#7cc8ff", "#ffa64d"];
 
@@ -209,9 +209,9 @@ function drawField(page, g, font, seed, kind, pal) {
   const size = 12;
   const step = 24;
   // A word search wrap is itself a grid with words found in it: loops in the
-  // highlighter colours, laid over the letters, as on the covers that sell.
+  // highlighter colors, laid over the letters, as on the covers that sell.
   if (!kind || kind === "wordsearch") {
-    const colours = [pal.accentC, ...MARKERS.map(hex)];
+    const colors = [pal.accentC, ...MARKERS.map(hex)];
     const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
     const cols = Math.floor(g.width / step), rows = Math.floor(g.height / step);
     const loops = Math.round((cols * rows) / 38);
@@ -223,7 +223,7 @@ function drawField(page, g, font, seed, kind, pal) {
       const x1 = x0 + dc * (len - 1) * step, y1 = y0 - dr * (len - 1) * step;
       // Never across the spine.
       if (Math.max(x0, x1) + step / 2 > spineFrom && Math.min(x0, x1) - step / 2 < spineTo) continue;
-      page.drawLine({ start: { x: x0, y: y0 }, end: { x: x1, y: y1 }, thickness: step * 0.7, color: colours[i % colours.length], lineCap: 1, opacity: 0.45 });
+      page.drawLine({ start: { x: x0, y: y0 }, end: { x: x1, y: y1 }, thickness: step * 0.7, color: colors[i % colors.length], lineCap: 1, opacity: 0.45 });
     }
   }
   const FIELD = mix(pal.bgC, 0.2);
@@ -326,7 +326,7 @@ function drawFront(page, g, { title, subtitle, author, puzzleCount, samplePuzzle
 
   // Title: as large as fits in 32% of the panel, never a word broken.
   // Set in the title face, lines alternating white and the accent, each over a
-  // drop shadow: the stacked two-colour title of the covers that sell.
+  // drop shadow: the stacked two-color title of the covers that sell.
   const maxTitleH = g.panelH * 0.32;
   const tf = face(title.toUpperCase());
   const longest = title.toUpperCase().split(/\s+/).sort((x, y) => y.length - x.length)[0] || title;
@@ -409,8 +409,8 @@ function drawHero(page, p, { x, top, side, font, bold, pal, plain = false }) {
     const cell = side / n;
     // A few cells "pencilled in" in the accent, the rest as printed.
     const filled = new Set(plain ? [] : p.puzzle.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0).slice(0, Math.ceil(n * 0.8)));
-    const colours = [pal.accentC, ...MARKERS.map(hex)];
-    [...filled].forEach((i, k) => page.drawRectangle({ x: x + (i % n) * cell, y: top - (Math.floor(i / n) + 1) * cell, width: cell, height: cell, color: colours[k % colours.length], opacity: 0.6 }));
+    const colors = [pal.accentC, ...MARKERS.map(hex)];
+    [...filled].forEach((i, k) => page.drawRectangle({ x: x + (i % n) * cell, y: top - (Math.floor(i / n) + 1) * cell, width: cell, height: cell, color: colors[k % colors.length], opacity: 0.6 }));
     const size = cell * 0.6;
     p.puzzle.forEach((v, i) => {
       const d = v || (filled.has(i) ? p.solution[i] : 0);
@@ -460,13 +460,13 @@ function drawHero(page, p, { x, top, side, font, bold, pal, plain = false }) {
   // Word search: the longest few answers ringed, as a solver would.
   const n = p.size, cell = side / n;
   const marks = plain ? [] : [...(p.placements || [])].sort((a, b) => b.word.length - a.word.length).slice(0, 5);
-  const colours = [pal.accentC, ...MARKERS.map(hex)];
+  const colors = [pal.accentC, ...MARKERS.map(hex)];
   marks.forEach((m, i) => {
     const end = m.word.length - 1;
     page.drawLine({
       start: { x: x + (m.col + 0.5) * cell, y: top - (m.row + 0.5) * cell },
       end: { x: x + (m.col + m.dc * end + 0.5) * cell, y: top - (m.row + m.dr * end + 0.5) * cell },
-      thickness: cell * 0.8, color: colours[i % colours.length], lineCap: 1, opacity: 0.8,
+      thickness: cell * 0.8, color: colors[i % colors.length], lineCap: 1, opacity: 0.8,
     });
   });
   const size = cell * 0.62;
@@ -489,7 +489,7 @@ function drawSpine(page, g, { title, author, regular, bold, pal }) {
     const s = Math.min(14, across, maxLen / bold.widthOfTextAtSize(text, 1));
     if (s < SPINE_TYPE_MIN_PT) continue;
     // Rotated 90° so it reads bottom-to-top, the usual orientation. The
-    // baseline sits so the ascender-to-descender box is centred on the spine.
+    // baseline sits so the ascender-to-descender box is centered on the spine.
     // Liberation Sans Bold: descender 0.212 em of the 1.117 em box.
     page.drawText(text, {
       x: g.spineX + g.spine / 2 + bold.heightAtSize(s) / 2 - 0.212 * s,

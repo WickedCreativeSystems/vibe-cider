@@ -1,5 +1,5 @@
 // Raw portrait footage for the house channel: the lowest list price of a short
-// colour picture book. On the live royalty calculator an 8.5×11 premium colour
+// color picture book. On the live royalty calculator an 8.5×11 premium color
 // paperback of 24 pages prints for $4.20; at $6, $7 and $8 "You keep" is
 // below zero, and at $8.40 it is $0.00. KDP's rule (read 2026-11-13): under
 // $9.99 the royalty rate is 50%, and the minimum list price is the printing

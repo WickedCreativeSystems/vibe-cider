@@ -170,10 +170,10 @@ const text = await pdfText(path);
 if (text.includes(WATERMARK)) throw new Error("watermark present in a paid book");
 if (!/puzzle/i.test(text)) throw new Error("the extractor read nothing, so 'no watermark' means nothing");
 
-// Survives a cold reload (licence persisted, not just in memory).
+// Survives a cold reload (license persisted, not just in memory).
 await site.reload({ waitUntil: "networkidle" });
 await site.waitForSelector(".grid div");
-if (!(await site.textContent("#tier")).includes("Unlocked")) throw new Error("licence did not survive reload");
+if (!(await site.textContent("#tier")).includes("Unlocked")) throw new Error("license did not survive reload");
 
 await browser.close();
 console.log("PURCHASE FLOW OK — paid, unlocked, downloaded unwatermarked, persisted");

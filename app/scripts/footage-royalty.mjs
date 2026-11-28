@@ -1,6 +1,6 @@
 // Raw portrait footage for the house channel: the live royalty calculator on
 // a phone-sized screen, answering "what does a KDP paperback earn at each
-// price" for a 6×9, 120-page book, then the same book in premium colour.
+// price" for a 6×9, 120-page book, then the same book in premium color.
 //
 //   FFMPEG=/path/to/ffmpeg node scripts/footage-royalty.mjs
 //     → public/media/kdp-royalty-at-each-price.mp4 (the .json beside it is hand-written)
@@ -25,7 +25,7 @@ await shoot("kdp-royalty-at-each-price", async ({ page, wait, tap, typeInto, scr
     await wait(hold);
     await scrollTo(".calc");
   }
-  // The same book in premium colour: printing passes the royalty.
+  // The same book in premium color: printing passes the royalty.
   await tap("#ink");
   await page.selectOption("#ink", "premiumColor");
   await wait(600);

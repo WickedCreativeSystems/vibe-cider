@@ -1,5 +1,5 @@
 // Free tier: the whole book, interior unmarked; the cover carries PREVIEW.
-// Licensed: the cover without PREVIEW. The licence is a record in localStorage
+// Licensed: the cover without PREVIEW. The license is a record in localStorage
 // written after /api/verify confirms a paid Stripe checkout for an email.
 
 // There is no longer a puzzle-count cap. Capping length meant the free tier
