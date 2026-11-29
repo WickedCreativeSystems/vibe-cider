@@ -15,6 +15,8 @@ for (const [dir, host] of [["app", "puzzlepress"], ["tracepress", "tracepress"]]
   for (const f of readdirSync(`${root}${dir}/public/media`).filter((f) => f.endsWith(".json") && f !== "index.json").sort()) {
     const j = JSON.parse(readFileSync(`${root}${dir}/public/media/${f}`, "utf8"));
     if (j.post_by && j.post_by < today) continue;
+    // A clip whose screen no longer matches the site is held back (see its "withdrawn").
+    if (j.withdrawn) continue;
     const base = `https://${host}.bananafest-destiny.com/media/${j.slug}`;
     clips.push({ product: j.product, slug: j.slug, shot: j.shot, ...(j.post_by && { post_by: j.post_by }), mp4: `${base}.mp4`, json: `${base}.json` });
   }

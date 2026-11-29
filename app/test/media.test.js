@@ -14,3 +14,15 @@ test("no clip in the docent's index is past its post_by", () => {
     if (c.post_by) assert.ok(c.post_by >= today, `${c.slug} was for ${c.post_by}; run node scripts/media-index.mjs`);
   }
 });
+
+// 2026-11-29: a spelling sweep changed one clip's slug and not its file names,
+// and the index pointed the docent at a 404. Every row must name files that exist.
+import { existsSync } from "node:fs";
+test("every clip in the index names an mp4 and a json that exist", () => {
+  for (const c of index.clips) {
+    const dir = c.mp4.includes("//tracepress.") ? "../../tracepress/public/media/" : "../public/media/";
+    for (const ext of [".mp4", ".json"]) {
+      assert.ok(existsSync(new URL(`${dir}${c.slug}${ext}`, import.meta.url)), `${c.slug}${ext} is listed but not on disk`);
+    }
+  }
+});

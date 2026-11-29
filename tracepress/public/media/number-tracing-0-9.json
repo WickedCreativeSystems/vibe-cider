@@ -10,5 +10,5 @@
   ],
   "cta": "tracepress.bananafest-destiny.com/number-tracing",
   "spoken": false,
-  "notes": "Real-time capture of the live /number-tracing page at 360x640 CSS px, 3x device pixels, then pages 1, 4, 6 and 9 (digits 0, 3, 5, 8) of the live PDF at 150 DPI, rendered from the file itself, 2.2 s each. The PDF has 11 pages: 10 worksheets plus a last page about making your own book; each worksheet carries a small 'Made with Trace Press, free preview' footer line. The tap on the download button is shown, but the browser's PDF viewer is not. The gray ring marks the tap. The final 2.2 s hold still for the end card."
+  "notes": "Real-time capture of the live /number-tracing page at 360x640 CSS px, 3x device pixels, then pages 1, 4, 6 and 9 (digits 0, 3, 5, 8) of the live PDF at 150 DPI, rendered from the file itself, 2.2 s each. The PDF has 11 pages: 10 worksheets plus a last page about making your own book; each worksheet carries a small 'Made with Trace Press, free preview' footer line. The tap on the download button is shown, but the browser's PDF viewer is not. The grey ring marks the tap. The final 2.2 s hold still for the end card."
 }
