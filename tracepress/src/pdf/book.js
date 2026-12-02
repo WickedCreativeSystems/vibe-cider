@@ -6,6 +6,7 @@ import { planPaper } from "./paper.js";
 import { planName, nameInk } from "./name.js";
 import { planCards, cardsInk } from "./cards.js";
 import { planCvc, planCount, sheetInk } from "./sheets.js";
+import { planBingo, bingoInk, BINGO_PICTURES } from "./bingo.js";
 import { drawLetterPage, drawShapes } from "./draw.js";
 import { cursiveWidth } from "./cursive.js";
 
@@ -86,5 +87,26 @@ export async function renderSheets(opts, fonts) {
     regular: await doc.embedFont(fonts.regular, { subset: true }),
   };
   for (const page of pages) drawShapes(doc.addPage([geom.width, geom.height]), sheetInk(page, { licensed: opts.licensed === true }), embedded);
+  return doc.save();
+}
+
+// Christmas CVC bingo (bingo.js): the boards, then the calling cards. Free
+// with a footer line, clean once licensed.
+// `images`: the bytes of each JPEG in BINGO_PICTURES, by name.
+export async function renderBingo(opts, fonts, images) {
+  const plan = planBingo(opts);
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  doc.setTitle(`Christmas CVC bingo: ${plan.pages.filter((p) => p.board).length} boards and calling cards`);
+  doc.setCreator("Trace Press — tracepress.bananafest-destiny.com");
+  const embedded = {
+    bold: await doc.embedFont(fonts.bold, { subset: true }),
+    regular: await doc.embedFont(fonts.regular, { subset: true }),
+    title: await doc.embedFont(fonts.title, { subset: true }),
+    letters: await doc.embedFont(fonts.letters ?? fonts.title, { subset: true }),
+  };
+  const pictures = {};
+  for (const name of BINGO_PICTURES) pictures[name] = await doc.embedJpg(images[name]);
+  for (const page of plan.pages) drawShapes(doc.addPage([plan.geom.width, plan.geom.height]), bingoInk(plan, page, { licensed: opts.licensed === true }), embedded, pictures);
   return doc.save();
 }

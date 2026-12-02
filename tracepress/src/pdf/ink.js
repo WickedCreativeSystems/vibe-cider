@@ -27,6 +27,7 @@ export const TRACE = [0.7, 0.7, 0.7]; // cursive to write over: a 30% tint, KDP'
 //   { kind: "path", d, x, y, scale, color }
 //     (an SVG path, y down, in font units: cursive.js; filled)
 //   { kind: "outline", paths, x, y, scale, width, color }
+//   { kind: "image", name, x, y, w, h }  (x, y: bottom left; the PDF embeds `name`, the preview loads /bingo/<name>.jpg)
 //     (SVG paths, y down, on a 24-unit grid with (x, y) its top left: a
 //     picture from pictures.js; stroked `width` pt with round ends, not filled)
 //   { kind: "text", text, x, y, size, font: "bold" | "regular", color, align: "center" }

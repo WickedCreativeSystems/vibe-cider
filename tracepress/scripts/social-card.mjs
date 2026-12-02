@@ -93,6 +93,7 @@ try {
     ["sight-word-tracing-workbook", "sight-word-tracing-worksheet", "Sight word tracing workbook for KDP", "The Dolch lists, a page per word, with start dots and arrows."],
     ["sight-word-flash-cards", "sight-word-flash-cards-3x5", "Free sight word flash cards", "Dolch pre-primer and primer words on 3 × 5 cards, four to a sheet with cut lines."],
     ["cvc-worksheets", "cvc-word-worksheet", "Free CVC word worksheets", "15 words with pictures: write each sound in a box, then trace the word."],
+    ["christmas-cvc-bingo", "christmas-cvc-bingo-board", "Free Christmas CVC word bingo", "10 to 40 boards with color Christmas pictures, plus calling cards."],
     ["count-and-trace-worksheets", "count-and-trace-worksheet", "Free count and trace worksheets, 1 to 10", "Count the dots in a ten frame, then trace the number."],
     ["kindergarten-worksheets", "count-and-trace-worksheet", "Free kindergarten worksheets", "Class name sheets, sight word cards, CVC words, count and trace."],
   ];

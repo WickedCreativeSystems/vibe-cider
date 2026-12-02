@@ -45,8 +45,15 @@ export function drawLetterPage(page, layout, fonts, { licensed = false, cursive 
   drawShapes(page, pageInk(layout, { licensed, cursive }), fonts);
 }
 
-export function drawShapes(page, shapes, fonts) {
+// `images`: embedded pictures by name, for "image" shapes.
+export function drawShapes(page, shapes, fonts, images = {}) {
   for (const s of shapes) {
+    if (s.kind === "image") {
+      const img = images[s.name];
+      if (!img) throw new Error(`no picture ${s.name}`);
+      page.drawImage(img, { x: s.x, y: s.y, width: s.w, height: s.h });
+      continue;
+    }
     if (s.kind === "rect") {
       page.drawRectangle({ x: s.x, y: s.y, width: s.w, height: s.h, color: colour(s.color) });
     } else if (s.kind === "line") {

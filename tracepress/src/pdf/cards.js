@@ -78,6 +78,34 @@ function lineUp(word, cx, unit, gap) {
   return [...word].map((ch) => { const l = { ch, x }; x += (LETTERS[ch].width + gap) * unit; return l; });
 }
 
+// The largest unit at which every one of `words` is no wider than `maxW`
+// and no taller than `maxH`, as solid letters.
+export function solidUnit(words, maxW, maxH) {
+  let unit = maxH / 3.2;
+  for (const w of words) unit = Math.min(unit, maxW / (span(w, GAP + SOLID) + SOLID));
+  return unit;
+}
+
+// A word in solid print letters, its ink centered on (cx, midY): lines with
+// a dot at every joint, the way the cards print. `sw`: the stroke width.
+// `like`: center the ink of these letters instead, so words in a row of
+// squares share one baseline.
+export function solidWord(word, cx, midY, unit, sw = Math.max(1.5, unit * SOLID), color = BASE, like = word) {
+  const out = [];
+  const ext = [...like].map(extent);
+  const top = Math.max(...ext.map((e) => e.maxY)), bottom = Math.min(...ext.map((e) => e.minY));
+  const baseY = midY - ((top + bottom) / 2) * unit;
+  for (const { ch, x } of lineUp(word, cx, unit, GAP + SOLID)) {
+    for (const seg of GLYPHS[ch].strokes.flat()) {
+      const pts = sample(seg, 32).map(([gx, gy]) => [x + gx * unit, baseY + gy * unit]);
+      if (seg.type === "dot") { out.push({ kind: "dot", x: pts[0][0], y: pts[0][1], r: sw * 0.75, color }); continue; }
+      for (let i = 1; i < pts.length; i++) out.push({ kind: "line", x1: pts[i - 1][0], y1: pts[i - 1][1], x2: pts[i][0], y2: pts[i][1], width: sw, color });
+      for (const [px, py] of pts) out.push({ kind: "dot", x: px, y: py, r: sw / 2, color });
+    }
+  }
+  return out;
+}
+
 // `words`: the cards, in order. `trace`: add the dotted copy. `tag`: a small
 // gray label in each card's corner (the list's name), or none. `pairs`: each
 // word twice, for a matching game, with every sheet holding whole pairs so
@@ -177,17 +205,7 @@ export function cardsInk(plan, page, { licensed = false } = {}) {
     }
     const solidBottom = trace ? inBottom + (inTop - inBottom) * 0.45 : inBottom;
     // The solid word, its ink centered in its share of the card.
-    const ext = [...card.word].map(extent);
-    const top = Math.max(...ext.map((e) => e.maxY)), bottom = Math.min(...ext.map((e) => e.minY));
-    const baseY = (inTop + solidBottom) / 2 - ((top + bottom) / 2) * unit;
-    for (const { ch, x } of lineUp(card.word, cx, unit, GAP + SOLID)) {
-      for (const seg of GLYPHS[ch].strokes.flat()) {
-        const pts = sample(seg, 32).map(([gx, gy]) => [x + gx * unit, baseY + gy * unit]);
-        if (seg.type === "dot") { out.push({ kind: "dot", x: pts[0][0], y: pts[0][1], r: sw * 0.75, color: BASE }); continue; }
-        for (let i = 1; i < pts.length; i++) out.push({ kind: "line", x1: pts[i - 1][0], y1: pts[i - 1][1], x2: pts[i][0], y2: pts[i][1], width: sw, color: BASE });
-        for (const [px, py] of pts) out.push({ kind: "dot", x: px, y: py, r: sw / 2, color: BASE });
-      }
-    }
+    out.push(...solidWord(card.word, cx, (inTop + solidBottom) / 2, unit, sw));
     if (trace) {
       const half = (span(card.word, LETTER_GAP) + 1) * tUnit / 2;
       const row = { kind: "trace", unit: tUnit, baseY: inBottom + 1.2 * tUnit, left: cx - Math.max(half, (card.w - 2 * PAD) / 2), right: cx + Math.max(half, (card.w - 2 * PAD) / 2),

@@ -111,6 +111,7 @@ Six of the free sheets are also listed free on Gumroad:
 - [Sight word matching game](https://tracepress.bananafest-destiny.com/sight-word-matching-game): the same game to play on screen, a card read aloud as it turns, short vowel or Dolch words
 - [Kindergarten worksheets](https://tracepress.bananafest-destiny.com/kindergarten-worksheets): every sheet for a kindergarten class on one page
 - [CVC word worksheets](https://tracepress.bananafest-destiny.com/cvc-worksheets): 15 CVC words with pictures, a box for each letter, then the word to trace
+- [Christmas CVC bingo](https://tracepress.bananafest-destiny.com/christmas-cvc-bingo): 10 to 40 boards with color Christmas pictures and 26 CVC words, plus calling cards
 - [Count and trace 1–10](https://tracepress.bananafest-destiny.com/count-and-trace-worksheets): a ten frame to count, then the number to trace
 - [Handwriting practice paper](https://tracepress.bananafest-destiny.com/handwriting-paper): blank four-line guides
 - [How to make a tracing book (handwriting workbook) for KDP](https://tracepress.bananafest-destiny.com/how-to-make-a-handwriting-workbook), step by step

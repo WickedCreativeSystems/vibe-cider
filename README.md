@@ -158,7 +158,9 @@ For a kindergarten class, also free and on US Letter or A4:
 [CVC word worksheets](https://tracepress.bananafest-destiny.com/cvc-worksheets)
 (15 words with pictures, a box for each sound, then the word to trace),
 [count and trace 1–10](https://tracepress.bananafest-destiny.com/count-and-trace-worksheets)
-(a ten frame to count, then the number to trace) and
+(a ten frame to count, then the number to trace),
+[Christmas CVC bingo](https://tracepress.bananafest-destiny.com/christmas-cvc-bingo)
+(10 to 40 boards with color Christmas pictures, plus calling cards) and
 [sight word flash cards](https://tracepress.bananafest-destiny.com/sight-word-flash-cards)
 (the Dolch pre-primer and primer words on 3" × 5" cards, four to a sheet with
 cut lines), and a
