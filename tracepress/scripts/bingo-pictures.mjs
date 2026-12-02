@@ -31,7 +31,7 @@ export const SUBJECTS = {
   pot: "a cooking pot on a stove with steam rising and a candy cane leaning on it",
   mug: "a red mug of hot cocoa with whipped cream and a candy cane",
   cub: "a white polar bear cub wearing a red Santa hat, sitting, full body",
-  bus: "a yellow school bus with a Christmas wreath on the front, side view",
+  bus: "a plain yellow bus with a Christmas wreath on its side, side view, blank windows, no signs, no writing anywhere on the bus",
   nut: "a brown walnut in its shell with a holly leaf",
   bug: "a ladybug wearing a tiny Santa hat, top view",
   sun: "a smiling yellow sun wearing a red Santa hat",
