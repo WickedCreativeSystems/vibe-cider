@@ -20,8 +20,9 @@ embedded, answer keys, front matter, page numbers, and a cover whose spine width
 comes from the page count of the book you just made.
 
 Free to use, and it makes the entire book. A free book's pages are unmarked and its
-cover is marked `PREVIEW`; $19 once removes that. No
-account, no subscription.
+cover is marked `PREVIEW`. $19 once removes that and adds variety books:
+two to five puzzle types in one book, a section each, numbered straight
+through, answers at the back. No account, no subscription.
 
 A [Bananafest Destiny](https://bananafest-destiny.com) app. Making activity books
 for younger readers? [Trace Press](https://tracepress.bananafest-destiny.com/)
@@ -193,7 +194,7 @@ $19 buys was being checked by an assertion that could not fail.
 
 | Path | What |
 |---|---|
-| `src/generator/` | the five generators, themed word lists, book batching, seeded RNG |
+| `src/generator/` | the five generators, variety books (variety.js), themed word lists, book batching, seeded RNG |
 | `src/pdf/` | KDP page geometry, imposition, cover wrap, the pdf-lib renderer |
 | `src/ui/` | the single-page app and license state |
 | `src/worker.js` | Cloudflare Worker: static assets, `/config.js`, `/api/verify` |
