@@ -81,7 +81,7 @@ const check = (ok, what) => {
   if (!ok) fails.push(what);
 };
 const since = () => { const was = px; px = []; return was; };
-const money = (seen) => seen.filter((n) => ["pay", "coverpay", "checkout", "unlock"].includes(n));
+const money = (seen) => seen.filter((n) => ["pay", "coverpay", "varietypay", "checkout", "unlock"].includes(n));
 
 console.log(`\n${"=".repeat(70)}\nTHE RUNGS WITH MONEY ON THEM — ${engine}\n${"=".repeat(70)}\n`);
 
@@ -153,6 +153,29 @@ await page.waitForTimeout(300);
 const afterCover = money(since());
 check(afterCover.filter((n) => n === "coverpay").length === 1, `a free cover's dialog fires /px/coverpay once (got: ${afterCover.join(" ") || "none"})`);
 check(!afterCover.includes("pay"), `and not /px/pay — nobody asked`);
+
+// 7. A variety book (2026-12-09) is part of the $19. Its Download, with no
+//    purchase on file, opens the price and reports /px/varietypay, never
+//    /px/pay or /px/coverpay: this person asked for the paid thing itself.
+await page.click("#closeDialog").catch(() => {});
+await page.waitForTimeout(200);
+// A real key press, not selectOption: that one dispatches a synthetic change,
+// and the beacon only counts a person (isTrusted).
+await page.focus("#kind");
+await page.keyboard.press("End");
+if ((await page.inputValue("#kind")) !== "variety") await page.selectOption("#kind", "variety");
+await page.waitForSelector("#varietyRow:not(.hidden)");
+await page.waitForTimeout(300);
+const picked = since();
+check(picked.includes("variety"), `picking Variety fires /px/variety (got: ${picked.join(" ") || "none"})`);
+check(money(picked).length === 0, `and no money beacon`);
+await page.click("#download");
+await page.waitForSelector("#unlockDialog[open]", { timeout: 60000 });
+await page.waitForTimeout(300);
+const afterVariety = since();
+check(afterVariety.filter((n) => n === "varietypay").length === 1, `a variety Download with no purchase fires /px/varietypay once (got: ${afterVariety.join(" ") || "none"})`);
+check(!afterVariety.some((n) => n === "pay" || n === "coverpay" || n === "made"), `and not pay, coverpay or made`);
+check(/variety/i.test(await page.locator("#unlockDialog").innerText()), `the dialog says what the $19 adds`);
 
 for (const p2 of ctx.pages().slice(1)) await p2.close().catch(() => {});
 await browser.close();

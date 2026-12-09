@@ -15,8 +15,38 @@ const WS_DIRS = {
 };
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
 
+// A variety book (2026-12-09): one section per ticked type, in book order.
+const SECTION = {
+  wordsearch: (s) => `Word search: each puzzle prints its word list on the page, up to ${s.wordsPerPuzzle} words.`,
+  sudoku: () => "Sudoku: 9 × 9 grids, every puzzle with exactly one solution.",
+  maze: () => "Mazes: each marked start and end, with exactly one path between them.",
+  crisscross: () => "Criss-cross fill-in: each grid comes with the words that fill it, grouped by length.",
+  crossword: () => "Crossword: each grid has numbered Across and Down clues.",
+};
+const ORDER = ["wordsearch", "sudoku", "maze", "crisscross", "crossword"];
+
+function varietyText(s, b) {
+  const kinds = ORDER.filter((k) => (s.kinds || []).includes(k));
+  const words = kinds.some((k) => k === "wordsearch" || k === "crisscross" || k === "crossword");
+  const themes = words ? (s.pools || []).map((p) => p.title).filter(Boolean) : [];
+  const inside = kinds.map((k) => SECTION[k](s));
+  if (themes.length) inside.push(`Theme${themes.length === 1 ? "" : "s"} for the word puzzles: ${list(themes)}.`);
+  if (s.difficulty === "graded") inside.push("Graded: each section starts easy and ends at its hardest level.");
+  else if (s.difficulty) inside.push(`Difficulty: ${s.difficulty}.`);
+  inside.push(`Solutions to every puzzle at the back, ${b.perPage === 1 ? "one" : b.perPage} to a page.`);
+  if (b.notes) inside.push(`${b.notes} ruled Notes pages at the end.`);
+  const n = b.puzzles;
+  return [
+    s.subtitle ? `${s.title}: ${s.subtitle}` : s.title,
+    `${n} puzzle${n === 1 ? "" : "s"} of ${kinds.length} kinds, one to a page, numbered straight through. ${b.pages} pages, ${b.trimLabel}.`,
+    "Inside:",
+    ...inside.map((x) => `- ${x}`),
+  ].join("\n").slice(0, LISTING_MAX);
+}
+
 // s: settings(); b: { puzzles, pages, perPage, notes, trimLabel }
 export function listingText(s, b) {
+  if (s.kind === "variety") return varietyText(s, b);
   const kind = NOUN[s.kind] ? s.kind : "wordsearch";
   const n = b.puzzles;
   const themes = kind === "sudoku" || kind === "maze" ? [] : (s.pools || []).map((p) => p.title).filter(Boolean);

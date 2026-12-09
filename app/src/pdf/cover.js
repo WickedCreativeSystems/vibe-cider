@@ -57,6 +57,7 @@ export async function renderCover({
   seed = "cover",
   largePrint = false, // the "Large print" preset was on when this book was built
   palette = "", // a PALETTES name; empty picks one from the title
+  variety = null, // a variety book's section kinds, in order; null for one type
   onMissing = null, // called with the characters no embedded font could draw
 } = {}) {
   const g = coverGeometry({ trim, pageCount, paper });
@@ -92,7 +93,7 @@ export async function renderCover({
   const face = (text) => (display && canSet(display, bold.printable(text)) ? display : bold);
   const { card } = drawFront(page, g, { title, subtitle, author, puzzleCount, samplePuzzle, largePrint, pal, regular, bold, face });
   drawSpine(page, g, { title, author, regular, bold, pal });
-  drawBack(page, g, { blurb, puzzleCount, puzzle: backPuzzle || samplePuzzle, regular, bold, pal, face });
+  drawBack(page, g, { blurb: blurb || (variety?.length ? varietyBlurb(puzzleCount, variety) : ""), puzzleCount, puzzle: backPuzzle || samplePuzzle, regular, bold, pal, face });
   if (largePrint) drawLargePrintBadge(page, g, bold, card);
   if (puzzleCount) drawCountBurst(page, g, face, card, puzzleCount, pal);
   if (!licensed) drawCoverWatermark(page, g, bold, regular);
@@ -551,6 +552,21 @@ function drawBack(page, g, { blurb, puzzleCount, puzzle, regular, bold, pal, fac
     height: BARCODE_IN.h * PT,
     color: WHITE,
   });
+}
+
+// Every clause is a rule a generator keeps, said only for a section the book has.
+const VARIETY_NOUN = { wordsearch: "word searches", sudoku: "sudoku", maze: "mazes", crisscross: "criss-cross fill-ins", crossword: "crosswords" };
+function varietyBlurb(n, kinds) {
+  const names = kinds.map((k) => VARIETY_NOUN[k]).filter(Boolean);
+  const listed = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names.at(-1);
+  const rules = [];
+  if (kinds.includes("sudoku")) rules.push("every sudoku has exactly one answer");
+  if (kinds.includes("maze")) rules.push("every maze has exactly one route from start to finish");
+  return (
+    `A mix of ${n ? n + " " : ""}puzzles in one book: ${listed}, with full solutions at the back. ` +
+    (rules.length ? rules.join(", and ").replace(/^./, (c) => c.toUpperCase()) + ". " : "") +
+    "Perfect for quiet evenings, waiting rooms and long journeys."
+  );
 }
 
 function defaultBlurb(n, kind) {

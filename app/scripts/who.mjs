@@ -314,6 +314,10 @@ for (const [ip, e] of ranTheApp) {
         // Until 2026-09-26 this fired `pay` and read as the row above.
         : d.px.has("coverpay")
           ? "took a free cover; the price came up after it (not asked)"
+        // Since 2026-12-09 a variety book is part of the $19: pressing its
+        // Download opens the price, so this one did ask for something paid.
+        : d.px.has("varietypay")
+          ? "$  pressed Download on a variety book; shown the price"
         : d.madeBook || d.px.has("made")
           ? "MADE A BOOK"
           : d.px.has("failed")

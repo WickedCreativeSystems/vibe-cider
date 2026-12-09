@@ -17,9 +17,26 @@ const KIND = {
 
 const themeWords = (t) => t.toLowerCase().replace(/\s*&\s*/g, " and ").replace(/\s+/g, " ").trim();
 
+// A variety book names what it mixes: the generic phrases, then one per
+// section it really has.
+const VARIETY_BASE = ["variety puzzle book", "mixed puzzle book", "assorted puzzles with solutions", "puzzle variety book with answers", "activity puzzle book"];
+const VARIETY_SECTION = { wordsearch: "word search puzzles", sudoku: "sudoku puzzles", maze: "maze puzzles", crisscross: "criss cross fill in puzzles", crossword: "crossword puzzles" };
+
+function varietyKeywords(s) {
+  const kinds = Object.keys(VARIETY_SECTION).filter((k) => (s.kinds || []).includes(k));
+  const out = [];
+  if (s.difficulty === "graded") out.push("easy to hard puzzle book");
+  out.push(VARIETY_BASE[0], VARIETY_BASE[1]);
+  if (kinds.includes("wordsearch") && kinds.includes("sudoku")) out.push("word search and sudoku book");
+  for (const k of kinds) out.push(VARIETY_SECTION[k]);
+  out.push(...VARIETY_BASE.slice(2));
+  return out;
+}
+
 export function keywordsFor(s) {
   const k = KIND[s.kind] || KIND.wordsearch;
   const out = [];
+  if (s.kind === "variety") return finish(s, varietyKeywords(s));
   if (s.largePrint) out.push(`large print ${k.noun}`, `large print ${k.noun} book`);
   if (s.kind === "sudoku" && s.size && s.size !== 9) out.push(`${s.size}x${s.size} sudoku for kids`, `${s.size} by ${s.size} sudoku puzzles`);
   if (s.difficulty === "graded") out.push(`easy to hard ${k.noun} puzzles`);
@@ -31,6 +48,10 @@ export function keywordsFor(s) {
     }
   }
   out.push(...k.base);
+  return finish(s, out);
+}
+
+function finish(s, out) {
   const have = `${s.title || ""} ${s.subtitle || ""}`.toLowerCase();
   const seen = new Set();
   return out

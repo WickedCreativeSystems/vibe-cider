@@ -395,7 +395,7 @@
            one is charged to the customer.
            2026-10-20: the footer line is gone; free pages carry no mark at all,
            and only the cover says PREVIEW. -->
-      <span class="note price"><span class="hero-lg">Free: the whole book, pages unmarked. $19 once removes PREVIEW from the cover.</span><span class="hero-sm">Free, pages unmarked. $19 for a clean cover.</span></span>
+      <span class="note price"><span class="hero-lg">Free: the whole book, pages unmarked. $19 once removes PREVIEW from the cover and adds variety books.</span><span class="hero-sm">Free, pages unmarked. $19: clean cover, variety books.</span></span>
       <span class="note">More samples: <a href="samples/sample-cover-6x9.pdf" target="_blank" rel="noopener">its cover</a> · <a href="samples/sample-sudoku-6x9.pdf" target="_blank" rel="noopener">sudoku</a> · <a href="samples/sample-maze-6x9.pdf" target="_blank" rel="noopener">maze</a> · <a href="samples/sample-crisscross-6x9.pdf" target="_blank" rel="noopener">fill-in</a> · <a href="samples/sample-crossword-6x9.pdf" target="_blank" rel="noopener">crossword</a> · Whole books to print or look through (KDP won't take a file that is free on the web, so make your own to publish): <a href="free/word-search-100-6x9.pdf" target="_blank" rel="noopener">100 word searches</a> · <a href="free/sudoku-100-6x9.pdf" target="_blank" rel="noopener">100 sudoku</a> · <a href="free/mazes-100-6x9.pdf" target="_blank" rel="noopener">100 mazes</a> · <a href="free/large-print-word-search-100-8.5x11.pdf" target="_blank" rel="noopener">100 large print</a> · <a href="free/criss-cross-50-6x9.pdf" target="_blank" rel="noopener">50 fill-in</a> · <a href="free/crosswords-50-6x9.pdf" target="_blank" rel="noopener">50 crosswords</a> · Christmas: <a href="free/christmas-word-search-100-6x9.pdf" target="_blank" rel="noopener">100 word searches</a> · <a href="free/large-print-christmas-word-search-100-8.5x11.pdf" target="_blank" rel="noopener">large print</a> · <a href="free/christmas-crosswords-50-6x9.pdf" target="_blank" rel="noopener">50 crosswords</a> · <a href="free/christmas-criss-cross-50-6x9.pdf" target="_blank" rel="noopener">50 fill-in</a> · <a href="free/large-print-sudoku-100-8.5x11.pdf" target="_blank" rel="noopener">large print sudoku</a> · <a href="free/kids-word-search-100-8.5x11.pdf" target="_blank" rel="noopener">kids word search</a> · <a href="free/large-print-bible-word-search-100-8.5x11.pdf" target="_blank" rel="noopener">large print Bible</a> · <a href="free/nurse-word-search-100-6x9.pdf" target="_blank" rel="noopener">nurse word search</a></span>
     </div>
     <ul class="trust">
@@ -422,7 +422,18 @@
         <option value="maze">Mazes</option>
         <option value="crisscross">Criss-cross (word fill-in)</option>
         <option value="crossword">Crossword (clued)</option>
+        <option value="variety">Variety book: mixed types ($19)</option>
       </select>
+      <div id="varietyRow" class="hidden">
+        <p class="kind-other">Sections, in this order, with the puzzles shared evenly between them:</p>
+        <div class="themes" id="varietyTypes">
+          <label><input type="checkbox" value="wordsearch" checked> Word search</label>
+          <label><input type="checkbox" value="sudoku" checked> Sudoku</label>
+          <label><input type="checkbox" value="maze" checked> Mazes</label>
+          <label><input type="checkbox" value="crisscross" checked> Criss-cross</label>
+          <label><input type="checkbox" value="crossword" checked> Crossword</label>
+        </div>
+      </div>
       <p class="kind-other">Letter tracing or handwriting workbook? That's <a href="https://tracepress.bananafest-destiny.com/">Trace Press</a>, from the same maker.</p>
       <label for="title">Title</label>
       <input type="text" id="title" value="Animal Word Search" maxlength="120">
@@ -678,13 +689,13 @@ cherry"></textarea>
 <section class="band alt" id="pricing">
   <div class="band-inner">
     <h2>Pricing</h2>
-    <p class="sub">Make the whole book before you pay anything — all two hundred puzzles if that is what you want, with solutions and a cover. The free version is not shortened and its pages are not marked. The only mark is PREVIEW across the cover. Paying removes it. Nothing else changes.</p>
+    <p class="sub">Make the whole book before you pay anything — all two hundred puzzles if that is what you want, with solutions and a cover. The free version is not shortened and its pages are not marked. The only mark is PREVIEW across the cover. Paying removes it, and adds variety books: two to five puzzle types mixed in one book.</p>
     <div class="price">
       <div class="col">
         <div class="amount">Free</div>
         <ul>
           <li>Full-length books — as many puzzles as you like</li>
-          <li>All five puzzle types, all six trim sizes</li>
+          <li>All five puzzle types (one type to a book), all six trim sizes</li>
           <li>Solutions included</li>
           <li>Interior pages unmarked</li>
           <li>A cover of your own book, marked PREVIEW</li>
@@ -695,6 +706,7 @@ cherry"></textarea>
         <ul>
           <li>Everything in Free</li>
           <li>Cover without the PREVIEW mark</li>
+          <li>Variety books: mix the puzzle types in one book, a section each</li>
           <li>Unlimited books, forever — one payment</li>
           <li>Sell what you make — we claim no rights to it</li>
         </ul>
@@ -713,7 +725,7 @@ cherry"></textarea>
     <details class="faq"><summary>How is this different from Book Bolt or a free generator?</summary>
       <p>Subscription suites bill monthly and give you puzzle pages to assemble into a book yourself. The good free generators do the same thing without charging you — several will bulk-make fifty puzzles with answer keys, no account and no watermark — and then hand you a browser print-to-PDF and leave the layout to you: no title page, no page numbers, no even page count, and no cover. Puzzle Press makes the whole interior and the cover, checks every puzzle, and costs $19 once. There is an <a href="/compare">honest comparison</a> of the four routes — including when the others are the better choice.</p></details>
     <details class="faq"><summary>What kinds of puzzles can it make?</summary>
-      <p>Word search, sudoku, mazes, criss-cross fill-ins and themed crosswords. Word search, criss-cross and crossword books draw from 90 built-in themes or a list you paste. Sudoku comes in easy, medium, hard and expert — 40, 32, 28 and 26 clues respectively, laid out with the 180-degree symmetry printed books use, and every puzzle is checked to have exactly one solution; there are also 6×6 and 4×4 grids for children's books, checked the same way. Mazes run 15×15 up to 39×39, each one a perfect maze: every cell reachable, no loops, exactly one route from start to finish. Criss-cross puzzles are crossword-shaped grids with the word list given instead of clues — 8 to 22 words, and every grid is solved by the generator to confirm it has exactly one fill. Crosswords are the same open themed grids with a plain-language clue for every answer — 2,346 written clues built in, or paste your own as "word — clue" lines. All five also offer <strong>Graded</strong>: easy at the front, hardest at the back, and the level printed on each puzzle.</p></details>
+      <p>Word search, sudoku, mazes, criss-cross fill-ins and themed crosswords. Word search, criss-cross and crossword books draw from 90 built-in themes or a list you paste. Sudoku comes in easy, medium, hard and expert — 40, 32, 28 and 26 clues respectively, laid out with the 180-degree symmetry printed books use, and every puzzle is checked to have exactly one solution; there are also 6×6 and 4×4 grids for children's books, checked the same way. Mazes run 15×15 up to 39×39, each one a perfect maze: every cell reachable, no loops, exactly one route from start to finish. Criss-cross puzzles are crossword-shaped grids with the word list given instead of clues — 8 to 22 words, and every grid is solved by the generator to confirm it has exactly one fill. Crosswords are the same open themed grids with a plain-language clue for every answer — 2,346 written clues built in, or paste your own as "word — clue" lines. All five also offer <strong>Graded</strong>: easy at the front, hardest at the back, and the level printed on each puzzle. With the $19, a <strong>variety book</strong> mixes two to five of the types in one book: a section each, numbered straight through, every answer at the back.</p></details>
     <details class="faq"><summary>What margins does KDP need for my book?</summary>
       <p>The outside, top and bottom need at least 0.25 inch (0.375 inch if you use bleed). The inside — the gutter — depends on thickness: 0.375 inch up to 150 pages, 0.5 inch to 300, 0.625 inch to 500, 0.75 inch to 700, and 0.875 inch beyond that. Puzzle Press works out your final page count and applies the right one automatically. If you are checking a book made elsewhere, the <a href="/margin-calculator">margin calculator</a> gives the exact figures for any trim, page count and bleed setting, and the <a href="/spine-calculator">spine calculator</a> does the cover.</p></details>
     <details class="faq"><summary>Which trim size should I pick?</summary>
@@ -721,7 +733,7 @@ cherry"></textarea>
     <details class="faq"><summary>Do I need bleed?</summary>
       <p>Only if artwork runs off the edge of the page. A plain puzzle book does not — leave bleed off. Turning it on makes the PDF page slightly larger, which KDP expects for full-bleed interiors and flags as an error otherwise.</p></details>
     <details class="faq"><summary>What if I pay and it is not what I expected?</summary>
-      <p>Email support@bananafest-destiny.com within 30 days from the address you paid with and you get a refund, no questions asked. Before that, though: the free version makes the whole book — every puzzle, the solutions and the cover — so you can check the output on your own words, at your own trim size, before paying anything. The $19 removes the PREVIEW mark from the cover and changes nothing else.</p></details>
+      <p>Email support@bananafest-destiny.com within 30 days from the address you paid with and you get a refund, no questions asked. Before that, though: the free version makes the whole book — every puzzle, the solutions and the cover — so you can check the output on your own words, at your own trim size, before paying anything. The $19 removes the PREVIEW mark from the cover and adds variety books, several puzzle types in one book. A book of one puzzle type is the same either way.</p></details>
     <details class="faq"><summary>I paid already. How do I unlock on another computer?</summary>
       <p>Open the tool and choose <strong>Already paid? Unlock</strong> next to the price, then enter the same email you paid with. That is the whole license — there is no account and no password, so it works on every machine you use, for as long as the payment exists. You never pay twice. If the email is refused, it is almost always a different address from the one on your Stripe receipt; email <a href="mailto:support@bananafest-destiny.com">support@bananafest-destiny.com</a> and we will unlock it by hand.</p></details>
     <details class="faq"><summary>Can I sell the books I make?</summary>
@@ -733,7 +745,7 @@ cherry"></textarea>
     <details class="faq"><summary>Does anything I type get uploaded?</summary>
       <p>No. Puzzles and PDFs are built entirely in your browser. Your titles, author name and word lists are never sent to a server — the only thing that ever leaves your machine is the email you enter to unlock, which is checked against Stripe.</p></details>
     <details class="faq"><summary>What if I lose the file?</summary>
-      <p>Generate it again. Each book has a book code shown in the settings — put the same code and settings back in and you get the identical book, every puzzle in the same order. You do not have to write the code down: it is saved in the PDF's own properties (open the file and look at Document Properties → Subject), where it is labeled <em>seed</em>, along with the type, count, difficulty and themes that made it. On a free book the same line is also printed small on the copyright page; a paid book keeps its pages clean.</p></details>
+      <p>Generate it again. Each book has a book code shown in the settings — put the same code and settings back in and you get the identical book, every puzzle in the same order. You do not have to write the code down: it is saved in the PDF's own properties (open the file and look at Document Properties → Subject), where it is labeled <em>seed</em>, along with the type, count, difficulty and themes that made it.</p></details>
   </div>
 </section>
 
@@ -747,7 +759,7 @@ cherry"></textarea>
       </div>
       <div>
         <h3>What $19 buys</h3>
-        <p>One payment, no subscription: every cover you make, without its PREVIEW mark. It is tied to the email you pay with. There is no account to lose and nothing expires. Stripe adds sales tax at checkout if your state requires it on this kind of purchase — the $19 itself never changes. Checkout itself is hosted by Stripe and may show the account name on file rather than "Puzzle Press" — it's still this product and this site; only the label on that one page is different.</p>
+        <p>One payment, no subscription: every cover you make, without its PREVIEW mark, and variety books that mix puzzle types in one book. It is tied to the email you pay with. There is no account to lose and nothing expires. Stripe adds sales tax at checkout if your state requires it on this kind of purchase — the $19 itself never changes. Checkout itself is hosted by Stripe and may show the account name on file rather than "Puzzle Press" — it's still this product and this site; only the label on that one page is different.</p>
         <p>On a new computer, or after clearing your browser? Open the tool and choose <b>Already paid? Unlock</b>, then enter the same email. It works on every device you use, for as long as the payment exists — you never pay twice.</p>
       </div>
       <div>
@@ -821,7 +833,7 @@ cherry"></textarea>
 
 <dialog id="unlockDialog">
   <h2 id="dialogTitle">Unlock full books</h2>
-  <p id="dialogLede">Pay once, and every cover you make comes without the PREVIEW mark. After paying, enter the email you used at checkout.</p>
+  <p id="dialogLede">Pay once, and every cover you make comes without the PREVIEW mark, and you can make variety books. After paying, enter the email you used at checkout.</p>
   <p id="buyLine"></p>
   <p class="paidlead" id="paidLead" hidden></p>
   <label for="email">Email used at checkout</label>

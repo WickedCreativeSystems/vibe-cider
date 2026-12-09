@@ -55,7 +55,11 @@ if (leaked.length) {
 // this test exists to enforce, which is about what a user types, checked
 // above by the SECRET leak search. Everything else must still be same-origin.
 const origin = new URL(base).origin;
-const ALLOWED_THIRD_PARTY = /^https:\/\/(static\.)?cloudflareinsights\.com\//;
+// pulse.bananafest-destiny.com is the studio's own visit counter, on the
+// studio's domain: the boss's line, added to every page 2026-10-27 (cfa9c11).
+// This list was not updated then, so from that day the test stopped here and
+// never reached the beacon checks below. Fixed 2026-12-09.
+const ALLOWED_THIRD_PARTY = /^https:\/\/((static\.)?cloudflareinsights\.com|pulse\.bananafest-destiny\.com)\//;
 const offsite = requests.filter((r) => !r.url.startsWith(origin) && !r.url.startsWith("data:") && !r.url.startsWith("blob:") && !ALLOWED_THIRD_PARTY.test(r.url));
 console.log("off-site requests:", offsite.length, offsite.map((r) => new URL(r.url).host));
 if (offsite.length) throw new Error("page contacts a third party: " + offsite.map((r) => r.url).join(", "));
@@ -66,7 +70,7 @@ if (offsite.length) throw new Error("page contacts a third party: " + offsite.ma
 // to the shape they were designed with rather than to a comment: a closed set
 // of known paths, a GET, and a query string that is nothing but a cache
 // buster. Adding a beacon is fine; adding a parameter to one is not.
-const PX_PATHS = new Set(["tool", "touched", "browsed", "click", "empty", "made", "failed", "handoff", "handofftop", "compare", "compareclick", "guide", "guideclick", "list", "listclick", "spine", "template", "pagetpl", "royalty", "margin", "pay", "coverpay", "checkout", "unlock", "keyword", "description", "ref"].map((n) => `/px/${n}.gif`));
+const PX_PATHS = new Set(["tool", "touched", "browsed", "click", "empty", "made", "failed", "handoff", "handofftop", "compare", "compareclick", "guide", "guideclick", "list", "listclick", "spine", "template", "pagetpl", "royalty", "margin", "pay", "coverpay", "variety", "varietypay", "checkout", "unlock", "keyword", "description", "ref"].map((n) => `/px/${n}.gif`));
 const px = requests.filter((r) => r.url.startsWith(origin) && new URL(r.url).pathname.startsWith("/px/"));
 console.log("funnel beacons:", px.length, px.map((r) => new URL(r.url).pathname));
 for (const r of px) {

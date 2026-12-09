@@ -43,6 +43,7 @@ export const HOSTS = {
 export const SIGNALS = {
   pp: {
     made: "made a book", coverpay: "made a free cover, shown the $19 box", pay: "opened the $19 box", checkout: "pressed Buy (sent to Stripe)",
+    variety: "picked Variety book (mixed types)", varietypay: "pressed Download on a variety book, shown the $19 box",
     unlock: "opened the box to enter a purchase email", ref: "arrived by a ?ref= link",
   },
   tp: {
@@ -79,7 +80,7 @@ export const meaningOf = (site, signal) => SIGNALS[site]?.[signal] ?? ROUTE_SIGN
 export const PRICE = {
   // Puzzle Press fires nothing when a purchase email is accepted; a sale there
   // is read from Stripe, never from here.
-  pp: ["coverpay", "pay", "checkout"],
+  pp: ["coverpay", "varietypay", "pay", "checkout"],
   tp: ["coverpay", "pay", "classpay", "cardspay", "checkout", "verified", "pack", "packbuy", "packgot"],
 };
 

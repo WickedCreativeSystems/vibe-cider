@@ -21,6 +21,7 @@ import { TRIMS } from "../pdf/kdp.js";
 // instead of before the page is usable.
 import { planPages, solutionsThatFit, solutionsPerPageFor, puzzlesForMinimum, puzzlesForPages } from "../pdf/layout.js";
 import { gridBound } from "../generator/gridbound.js";
+import { generateVarietyBookAsync, varietySample, varietyGridBound, varietyKinds, VARIETY_MIN_KINDS, WORD_KINDS as VARIETY_WORD_KINDS } from "../generator/variety.js";
 import { source, payHref } from "./source.js";
 
 // Loaded separately rather than together. They share the heavy chunk, so the
@@ -56,7 +57,7 @@ import { FREE_LIMIT, PRICE_LABEL, getLicense as storedLicense, setLicense, verif
 let lastInterior = null; // { key, pages, puzzles }
 const LARGE_PRINT_KINDS = new Set(["wordsearch", "sudoku"]);
 const settingsKey = (s) =>
-  JSON.stringify([s.kind, s.trim, s.bleed, s.count, s.difficulty, s.wordsPerPuzzle, s.size, s.seed, s.largePrint,
+  JSON.stringify([s.kind, s.kinds, s.trim, s.bleed, s.count, s.difficulty, s.wordsPerPuzzle, s.size, s.seed, s.largePrint,
     s.pools.map((p) => `${p.title}:${p.words.length}`)]);
 
 // A license verified in this tab, kept in memory so a browser that refuses
@@ -73,6 +74,7 @@ const $ = (id) => document.getElementById(id);
 const el = {
   title: $("title"), subtitle: $("subtitle"), author: $("author"), trim: $("trim"), count: $("count"), bleed: $("bleed"),
   themes: $("themes"), custom: $("custom"), customTitle: $("customTitle"),
+  varietyTypes: $("varietyTypes"),
   wpp: $("wpp"), difficulty: $("difficulty"), size: $("size"), seed: $("seed"), largePrint: $("largePrint"), kind: $("kind"), sudokuSize: $("sudokuSize"),
   download: $("download"), downloadCover: $("downloadCover"), coverNote: $("coverNote"), moneyNote: $("moneyNote"), keywordsBox: $("keywordsBox"), keywords: $("keywords"), listing: $("listing"), copyListing: $("copyListing"), list: $("list"), ink: $("ink"), paper: $("paper"), coverColour: $("coverColour"), reshuffle: $("reshuffle"), status: $("status"), tier: $("tier"), warnings: $("warnings"),
   meta: $("meta"), lengthWarn: $("lengthWarn"), page: $("page"), prev: $("prev"), next: $("next"), navLabel: $("navLabel"),
@@ -123,7 +125,20 @@ const DEFAULT_TITLES = {
   maze: ["Mazes", ["maze", "mazes"]],
   crisscross: ["Animal Fill-In Puzzles", ["criss-cross puzzle", "criss-cross puzzles"]],
   crossword: ["Animal Crosswords", ["themed crossword", "themed crosswords"]],
+  variety: ["Puzzle Variety Book", ["mixed puzzle", "mixed puzzles"]],
 };
+// A variety book (2026-12-09, part of the $19) needs words when any of its
+// ticked sections does; a single-type book when its type does.
+const needsWords = (s) =>
+  s.kind === "variety" ? varietyKinds(s.kinds).some((k) => VARIETY_WORD_KINDS.has(k)) : WORD_KINDS.has(s.kind);
+const boundFor = (s) => (s.kind === "variety" ? varietyGridBound(s) : gridBound(s));
+const VARIETY_DIFFICULTY = {
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+  graded: "Graded — easy to hard in each section",
+};
+let prevKind = "wordsearch";
 const defaultSubtitle = ([one, many], count) => `${count} ${count === 1 ? one : many} with solutions`;
 // Blank or not a number means the default; anything else is held to the
 // field's limits. "0 puzzles" used to mean 50, because 0 is falsy.
@@ -136,6 +151,7 @@ const clampInt = (v, lo, hi, d) => {
 function clampNotes(kind) {
   const fields = [["Number of puzzles", el.count, 1, 200]];
   if (kind === "wordsearch") fields.push(["Words per puzzle", el.wpp, 5, 30], ["Grid size", el.size, 8, 30]);
+  if (kind === "variety" && checkedKinds().includes("wordsearch")) fields.push(["Words per puzzle", el.wpp, 5, 30]);
   const notes = [];
   for (const [label, input, lo, hi] of fields) {
     const raw = input.value.trim();
@@ -171,9 +187,21 @@ function refreshKind() {
   // not the word-search-only knobs (words per puzzle, grid size, large print).
   const wordless = kind === "sudoku" || kind === "maze";
   const themed = kind === "crisscross" || kind === "crossword";
+  const ticked = checkedKinds();
   for (const node of document.querySelectorAll(".ws-only")) {
-    node.classList.toggle("hidden", wordless || (themed && !node.classList.contains("themed")));
+    // A variety book shows the words when a word section is ticked, and words
+    // per puzzle when word search is; its grid sizes are automatic.
+    const hide = kind === "variety"
+      ? node.classList.contains("themed") ? !ticked.some((k) => VARIETY_WORD_KINDS.has(k)) : !(node.contains(el.wpp) && ticked.includes("wordsearch"))
+      : wordless || (themed && !node.classList.contains("themed"));
+    node.classList.toggle("hidden", hide);
   }
+  document.getElementById("varietyRow").classList.toggle("hidden", kind !== "variety");
+  // The note beside the two copies of the Download button (the phone bar and
+  // the one under the preview) says what pressing it costs. A variety book is
+  // not free, so "Free, pages unmarked." beside it would be false (2026-12-09).
+  for (const n of document.querySelectorAll("#thumbBar .note, .pd-wrap .note"))
+    n.textContent = kind !== "variety" ? "Free, pages unmarked." : getLicense() ? "Included with your $19." : "Variety books are part of the $19.";
   // Large print is word search and sudoku: the two whose readers most need it,
   // and the two whose every printed character measures 16pt+ at 8.5×11.
   document.getElementById("largePrintRow").classList.toggle("hidden", !LARGE_PRINT_KINDS.has(kind));
@@ -181,7 +209,9 @@ function refreshKind() {
   document.getElementById("sudokuSizeRow").classList.toggle("hidden", kind !== "sudoku");
   el.custom.placeholder = kind === "crossword" ? "harbor — Sheltered place for ships\nreef — Ridge of coral near the surface" : "apple\nbanana\ncherry";
   const opts =
-    kind === "crisscross" || kind === "crossword"
+    kind === "variety"
+      ? VARIETY_DIFFICULTY
+      : kind === "crisscross" || kind === "crossword"
       ? { ...Object.fromEntries(Object.entries(CRISSCROSS_DIFFICULTY).map(([k, v]) => [k, `${v.label} — ${v.words} words`])), graded: GRADED_LABEL }
       : kind === "sudoku"
       ? { ...Object.fromEntries(Object.entries(SUDOKU_DIFFICULTY).map(([k, v]) => [k, `${v.label} — ${givensFor(v, Number(el.sudokuSize.value) || 9)} clues`])), graded: GRADED_LABEL }
@@ -196,12 +226,18 @@ function refreshKind() {
     o.textContent = label;
     el.difficulty.append(o);
   }
-  el.difficulty.value = opts[keep] ? keep : "medium";
+  // Arriving at a variety book starts it graded: easy to hard in every section.
+  el.difficulty.value = kind === "variety" && prevKind !== "variety" ? "graded" : opts[keep] ? keep : "medium";
+  prevKind = kind;
   if (!LARGE_PRINT_KINDS.has(kind)) el.largePrint.checked = false;
 }
 
 el.seed.value = randomSeed();
 refreshKind();
+
+function checkedKinds() {
+  return varietyKinds([...el.varietyTypes.querySelectorAll("input:checked")].map((cb) => cb.value));
+}
 
 function randomSeed() {
   return Math.random().toString(36).slice(2, 8);
@@ -228,6 +264,7 @@ function settings() {
     subtitle: el.subtitle.value.trim(),
     author: el.author.value.trim(),
     kind: el.kind.value,
+    kinds: el.kind.value === "variety" ? checkedKinds() : [],
     trim: el.trim.value,
     list: Math.max(0, parseFloat(el.list.value) || 0),
     ink: el.ink.value,
@@ -237,7 +274,7 @@ function settings() {
     count: n(el.count.value, 1, 200, 50),
     wordsPerPuzzle: n(el.wpp.value, 5, 30, 15),
     difficulty: el.difficulty.value,
-    size: el.kind.value === "sudoku" ? Number(el.sudokuSize.value) || 9 : el.size.value ? n(el.size.value, 8, 30, 15) : null,
+    size: el.kind.value === "sudoku" ? Number(el.sudokuSize.value) || 9 : el.kind.value === "variety" ? null : el.size.value ? n(el.size.value, 8, 30, 15) : null,
     seed: el.seed.value.trim() || "book",
     largePrint: el.largePrint.checked,
     pools,
@@ -279,6 +316,7 @@ function regenerate() {
     el.warnings.textContent = clampNotes(s.kind).join("\n");
     return;
   }
+  if (s.kind === "variety") return regenerateVariety(s);
   if (s.pools.length === 0) {
     book = null;
     el.page.innerHTML = "<p style='color:#5c6470'>Pick at least one theme or paste at least two words.</p>";
@@ -305,12 +343,36 @@ function regenerate() {
   el.warnings.textContent = [...clampNotes(s.kind), ...book.warnings].join("\n");
 }
 
+// The preview of a variety book is the first puzzle of each section, numbered
+// as it will be in the book.
+function regenerateVariety(s) {
+  const say = (msg) => {
+    book = null;
+    el.page.innerHTML = `<p style='color:#5c6470'>${msg}</p>`;
+    showMeta(s);
+    el.warnings.textContent = clampNotes(s.kind).join("\n");
+    el.navLabel.textContent = "";
+  };
+  if (s.kinds.length < VARIETY_MIN_KINDS) return say("Tick at least two puzzle types for a variety book.");
+  if (needsWords(s) && s.pools.length === 0) return say("Pick at least one theme or paste at least two words.");
+  if (s.kinds.includes("crossword") && !CLUES) {
+    el.page.innerHTML = "<p style='color:#5c6470'>Loading clues…</p>";
+    loadClues().then(regenerate);
+    return;
+  }
+  book = varietySample(s, { builtinClues: CLUES ?? {} });
+  shown = 0;
+  showPuzzle();
+  showMeta(s);
+  el.warnings.textContent = [...clampNotes(s.kind), ...book.warnings].join("\n");
+}
+
 // Answers a page for a book of `count` puzzles made with these settings.
 // Judged by the biggest grid the settings can produce, not the biggest one
 // this run happened to draw, so the page count quoted here, the one the PDF
 // comes out at and the spine the cover is cut for are one number.
 function answersPerPage(s, count) {
-  return solutionsPerPageFor(count, solutionsThatFit(pageGeometry({ trim: s.trim, bleed: s.bleed }), s.largePrint, gridBound(s), count));
+  return solutionsPerPageFor(count, solutionsThatFit(pageGeometry({ trim: s.trim, bleed: s.bleed }), s.largePrint, boundFor(s), count));
 }
 
 // The listing for KDP's Book Details page, from what is in this book: the
@@ -358,7 +420,10 @@ function showMeta(s) {
   const hardest = { wordsearch: "hard", sudoku: "expert", maze: "expert", crisscross: "expert", crossword: "expert" }[s.kind] ?? "expert";
   el.meta.textContent =
     `${effective} puzzle${effective === 1 ? "" : "s"} · ${TRIMS[s.trim].label} · ${pages} pages` +
-    (s.difficulty === "graded" ? ` · graded, easy at the front to ${hardest} at the back` : "");
+    (s.kind === "variety" ? ` · ${s.kinds.length} sections` : "") +
+    (s.difficulty === "graded"
+      ? s.kind === "variety" ? " · graded, easy to hard inside each section" : ` · graded, easy at the front to ${hardest} at the back`
+      : "");
 
   // A book too short for KDP has to say so here, before the download, not
   // after somebody uploads it and gets rejected.
@@ -444,7 +509,9 @@ function showPuzzle() {
 // The preview builds the first few puzzles of the book you asked for — not a
 // sample of three — so say which they are rather than "1 / 3".
 function previewLabel() {
-  const asked = effectiveCount(settings().count);
+  const s = settings();
+  const asked = effectiveCount(s.count);
+  if (s.kind === "variety") return `Section ${shown + 1} of ${book.puzzles.length}: puzzle ${book.puzzles[shown].index} of ${asked}`;
   return asked > book.puzzles.length
     ? `Puzzle ${shown + 1} of ${asked} — showing the first ${book.puzzles.length}`
     : `${shown + 1} / ${book.puzzles.length}`;
@@ -458,10 +525,11 @@ function recipeLine(s, made) {
     `${made} puzzles`,
     s.difficulty,
     s.kind === "sudoku" && s.size !== 9 ? `${s.size}×${s.size}` : null,
-    s.kind === "wordsearch" ? `${s.wordsPerPuzzle} words` : null,
+    s.kind === "variety" ? s.kinds.map((k) => KIND_LABEL[k]).join(" + ") : null,
+    s.kind === "wordsearch" || (s.kind === "variety" && s.kinds.includes("wordsearch")) ? `${s.wordsPerPuzzle} words` : null,
     // Only the types that draw on words: a maze book's recipe listing
     // "Animals" would be a setting that had no effect on it.
-    WORD_KINDS.has(s.kind) && s.pools.length ? s.pools.map((p) => p.title).join(" + ") : null,
+    needsWords(s) && s.pools.length ? s.pools.map((p) => p.title).join(" + ") : null,
     `seed ${s.seed}`,
   ].filter(Boolean);
   return bits.join(" · ");
@@ -473,6 +541,7 @@ const KIND_LABEL = {
   maze: "mazes",
   crisscross: "criss-cross",
   crossword: "crossword",
+  variety: "variety",
 };
 
 // "about 2 minutes" / "about 20 seconds", once enough work is done to have a
@@ -617,7 +686,7 @@ function refreshTier(note = "") {
   if (lic) {
     el.tier.className = "tier licensed";
     el.tier.innerHTML =
-      `<b>Unlocked</b> for ${escapeHtml(lic.email)}. Covers without PREVIEW.` +
+      `<b>Unlocked</b> for ${escapeHtml(lic.email)}. Covers without PREVIEW, and variety books.` +
       (note === "storage"
         ? ` <b>This tab only:</b> your browser is blocking site storage (a private window, or cookies turned off), so the unlock will not survive a reload. Enter the same email again after reloading, or use a normal window — your payment is recorded either way.`
         : "");
@@ -634,9 +703,9 @@ function refreshTier(note = "") {
     // first. The claim is literal: the PDF is built in this browser and saved
     // with createObjectURL (download(), ~line 711). Nothing is uploaded and
     // there is no account.
-    el.tier.innerHTML = `<b>Free:</b> the whole book, interior unmarked. Only the cover is marked PREVIEW. ` +
+    el.tier.innerHTML = `<b>Free:</b> the whole book of one puzzle type, interior unmarked. Only the cover is marked PREVIEW. ` +
       `No sign-up, no email — the PDF is made here and saves straight to this device. ` +
-      `<a href="#" id="unlockLink">Unmarked cover — ${PRICE_LABEL}</a> · ` +
+      `<a href="#" id="unlockLink">Unmarked covers + variety books — ${PRICE_LABEL}</a> · ` +
       `<a href="#" id="alreadyPaid">Already paid? Unlock</a>`;
     for (const id of ["unlockLink", "alreadyPaid"]) {
       el.tier.querySelector(`#${id}`).addEventListener("click", (e) => {
@@ -691,7 +760,10 @@ function openUnlock({ justPaid = false, intent = "buy", after = null, pages = 0,
   // counted people who only took a free cover and had the price put in front
   // of them. The first stranger to reach `pay` in days (Vodafone PT, 09-26
   // 16:36Z) had done exactly that. Shown the price is not asking for it.
-  if (!justPaid) px(!buying ? "unlock" : after === "cover" ? "coverpay" : "pay");
+  //
+  // `varietypay` (2026-12-09): pressed Download on a variety book without a
+  // license. That is asking for the paid thing, so it is its own rung.
+  if (!justPaid) px(!buying ? "unlock" : after === "cover" ? "coverpay" : after === "variety" ? "varietypay" : "pay");
   el.unlockErr.textContent = "";
   // After a free cover the dialog opens by itself, on top of the status line
   // that says the cover was made — so from behind the overlay, "Download cover"
@@ -699,10 +771,13 @@ function openUnlock({ justPaid = false, intent = "buy", after = null, pages = 0,
   // offered to remove a footer line that a cover does not have (2026-09-26).
   // Say the file is theirs first, then what the money changes on it.
   const afterCover = buying && after === "cover";
+  const forVariety = buying && after === "variety";
   el.dialogTitle.textContent = justPaid
     ? "Thanks — one last step"
     : afterCover
       ? "Your cover is downloaded"
+    : forVariety
+      ? "Variety books come with the $19"
     : buying
       // "Remove the watermark" survived the 2026-09-22 sweep that took that
       // word out of the hero and the thumb bar, because I only looked at the
@@ -714,9 +789,11 @@ function openUnlock({ justPaid = false, intent = "buy", after = null, pages = 0,
   el.dialogLede.textContent = justPaid
     ? "Enter the email you used at checkout and everything unlocks on this device."
     : afterCover
-      ? `Your title, your spine${pages ? `, sized for ${pages} pages` : ""}, with PREVIEW across the front. ${PRICE_LABEL} takes PREVIEW off it, and off every cover you make after. No account, no subscription.`
+      ? `Your title, your spine${pages ? `, sized for ${pages} pages` : ""}, with PREVIEW across the front. ${PRICE_LABEL} takes PREVIEW off it, and off every cover you make after, and makes variety books that mix puzzle types. No account, no subscription.`
+    : forVariety
+      ? `A variety book puts the puzzle types you ticked in one book, a section each, every answer at the back. ${PRICE_LABEL} makes as many as you like, and takes PREVIEW off every cover. Books of one puzzle type stay free. No account and no subscription.`
     : buying
-      ? `${PRICE_LABEL}. Every cover you make, with no PREVIEW across it. The interior is already unmarked. No account and no subscription.`
+      ? `${PRICE_LABEL}. Every cover you make, with no PREVIEW across it, and variety books that mix puzzle types in one book. Books of one type are free, interior unmarked. No account and no subscription.`
       : "Enter the email you used at checkout and everything unlocks on this device.";
   // The cover saved itself somewhere the visitor has to go and find, and on a
   // phone that is usually out of sight, so the dialog asking for money sat over
@@ -810,8 +887,14 @@ async function download() {
   // but it is a dead end with no message, and a dead end nobody can see is
   // exactly the kind of thing that turns "7 stayed, 0 downloaded" into a
   // mystery. Its own beacon, so it stops being one.
-  if (s.pools.length === 0) { px("empty"); return; }
+  if (needsWords(s) && s.pools.length === 0) { px("empty"); return; }
   const lic = getLicense();
+  // A variety book is part of what the $19 buys (2026-12-09). The preview
+  // above shows what it would be; the file is for a license.
+  if (s.kind === "variety") {
+    if (s.kinds.length < VARIETY_MIN_KINDS) return;
+    if (!lic) return openUnlock({ after: "variety" });
+  }
   const count = s.count;
   el.download.disabled = true;
   // Start the downloads now, and do not wait for them. Generating the puzzles
@@ -836,7 +919,15 @@ async function download() {
     el.status.textContent = `Generating ${count} puzzles…`;
     const started = Date.now();
     await tick();
-    const full = s.kind === "sudoku"
+    const full = s.kind === "variety"
+      ? await generateVarietyBookAsync(s, {
+          builtinClues: s.kinds.includes("crossword") ? await loadClues() : {},
+          onProgress: (done, total) => {
+            const left = remaining(started, done, total);
+            el.status.textContent = `Generating puzzle ${done} of ${total}…${left ? ` about ${left} left` : ""}`;
+          },
+        })
+      : s.kind === "sudoku"
       ? await generateSudokuBookAsync({ ...s, count }, (done, total) => {
           // 200 expert puzzles is a minute on a laptop and several on a phone.
           // "37 of 200" is honest but says nothing about how long that is, so
@@ -870,7 +961,7 @@ async function download() {
       ...s,
       licensed: Boolean(lic),
       fonts,
-      maxGrid: gridBound(s),
+      maxGrid: boundFor(s),
       recipe: recipeLine(s, full.puzzles.length),
       onMissing: (chars) => (leftOut = chars),
       // Drawing a long book is seconds of work; hand the browser a moment
@@ -925,7 +1016,8 @@ let freeCoverUrl = "";
 async function downloadCover() {
   const lic = getLicense();
   const s = settings();
-  if (s.pools.length === 0) return;
+  if (needsWords(s) && s.pools.length === 0) return;
+  if (s.kind === "variety" && s.kinds.length < VARIETY_MIN_KINDS) return;
   el.downloadCover.disabled = true;
   // Same as download(): fetch while the browser builds, not after.
   const fontsSoon = loadFonts();
@@ -942,7 +1034,10 @@ async function downloadCover() {
     // Two: the front shows puzzle 1 being solved, the back puzzle 2 as printed
     // (a one-puzzle book shows its one puzzle on both).
     const n2 = s.count > 1 ? 2 : 1;
-    const one = s.kind === "sudoku"
+    // A variety cover draws from its first two sections.
+    const one = s.kind === "variety"
+      ? varietySample(s, { builtinClues: s.kinds.includes("crossword") ? await loadClues() : {} })
+      : s.kind === "sudoku"
       ? generateSudokuBook({ ...s, count: n2, gradeCount: s.count })
       : s.kind === "maze"
         ? generateMazeBook({ ...s, count: n2, gradeCount: s.count })
@@ -967,6 +1062,7 @@ async function downloadCover() {
       licensed: Boolean(lic),
       largePrint: s.largePrint,
       palette: s.coverColour,
+      variety: s.kind === "variety" ? s.kinds : null,
       fonts,
       onMissing: (chars) => (leftOut = chars),
     });
@@ -1043,9 +1139,14 @@ for (const id of ["trim", "size", "wpp"]) {
   });
 }
 
-el.kind.addEventListener("change", () => {
+el.kind.addEventListener("change", (e) => {
   refreshKind();
   regenerate();
+  if (e.isTrusted && el.kind.value === "variety") px("variety");
+});
+el.varietyTypes.addEventListener("change", () => {
+  refreshKind();
+  debounced();
 });
 for (const id of ["9", "6", "4"]) {
   const v = SUDOKU_SIZES[id];

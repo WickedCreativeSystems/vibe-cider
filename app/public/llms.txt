@@ -6,7 +6,8 @@
 > book's own page count) formatted to KDP's trim, bleed, and gutter rules.
 > Runs entirely in the browser: nothing typed leaves the page except an
 > email address at checkout. Free to use — free books have unmarked pages and a cover marked PREVIEW; $19 one-time
-> removes the cover mark. No account required. Not affiliated with Amazon; KDP is a
+> removes the cover mark and adds variety books (several puzzle types in one
+> book, a section each). No account required. Not affiliated with Amazon; KDP is a
 > trademark of Amazon.com, Inc.
 
 ## Generators

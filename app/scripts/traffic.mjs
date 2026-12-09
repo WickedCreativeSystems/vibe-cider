@@ -530,6 +530,8 @@ try {
   // A free cover opens the price dialog by itself; that is `coverpay`, not
   // `pay`, since 2026-09-26. Before then this path counted as "opened the price".
   const shownPrice = people(/^\/px\/coverpay\.gif$/);
+  // A variety book's Download opens it too (2026-12-09).
+  const varietyPrice = people(/^\/px\/varietypay\.gif$/);
   const toCheckout = people(/^\/px\/checkout\.gif$/);
   const returning = people(/^\/px\/unlock\.gif$/);
   // `unlock` is a press of "Already paid? Unlock", not a refusal. On 09-30 this
@@ -765,6 +767,7 @@ try {
     // indented under "the file came out".
     console.log(`    ...opened the price         ${openedPrice}   <-- pressed "$19 one-time" and read the dialog`);
     console.log(`    ...shown it after a cover   ${shownPrice}   <-- took a free cover; the dialog opened by itself`);
+    console.log(`    ...shown it for variety     ${varietyPrice}   <-- pressed Download on a variety book (part of the $19)`);
     console.log(`    ...went to Stripe           ${toCheckout}   <-- left this page for checkout; Stripe reports the ones that pay`);
     if (returning || verifyBy?.size) {
       const n = (s) => verifyBy?.get(s) ?? 0;
