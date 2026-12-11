@@ -2,7 +2,7 @@
 // color. On the live royalty calculator a 6×9, 100-page book at $12.99 costs
 // $3.55 to print and keeps $4.24 a copy in standard color; in premium color
 // it costs $7.50 and keeps $0.29. KDP's Amazon.com rates: $1.00 + $0.0255 a
-// page for standard, $1.00 + $0.065 a page for premium (read 2026-11-12).
+// page for standard, $1.00 + $0.065 a page for premium (read 2026-11-12 and again 2026-12-11).
 //
 //   FFMPEG=/path/to/ffmpeg node scripts/footage-colourink.mjs
 //     → public/media/kdp-standard-vs-premium-color-cost.mp4 (the .json beside it is hand-written)
@@ -25,9 +25,9 @@ await shoot("kdp-standard-vs-premium-color-cost", async ({ page, wait, tap, star
   await frame();
   await wait(500);
   await start();
-  await wait(3400);
+  await wait(4600);
 
-  for (const [ink, hold] of [["premiumColor", 3800], ["standardColor", 3200]]) {
+  for (const [ink, hold] of [["premiumColor", 5200], ["standardColor", 4200]]) {
     await tap("#ink");
     await page.selectOption("#ink", ink);
     await frame();
