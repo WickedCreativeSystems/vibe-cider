@@ -88,7 +88,7 @@ export async function shoot(slug, script, { outDir = new URL("../public/media/",
     await wait(hold);
   };
 
-  await script({ page, wait, tap, typeInto, scrollTo, download, start, png, show });
+  await script({ page, wait, tap, typeInto, scrollTo, download, start, png, show, ring });
   await wait(2200); // clean tail for the end card
   await cdp.send("Page.stopScreencast");
   const end = Date.now() / 1000;

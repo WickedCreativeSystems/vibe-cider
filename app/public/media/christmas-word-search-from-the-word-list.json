@@ -1,0 +1,15 @@
+{
+  "keeper": "vibe-cider",
+  "product": "Puzzle Press",
+  "slug": "christmas-word-search-from-the-word-list",
+  "shot": "2026-12-11",
+  "claim": "From the free 50-word Christmas word list page, one tap opens Puzzle Press with Christmas already picked, and a phone browser with no sign-up makes a free 50-puzzle, 66-page 6x9 Christmas word search interior PDF with the solutions at the back, and its full-wrap KDP cover; the free book's pages are unmarked, its cover carries PREVIEW, and $19 once removes that.",
+  "backing": [
+    "https://puzzlepress.bananafest-destiny.com/word-lists/christmas",
+    "https://puzzlepress.bananafest-destiny.com/?theme=christmas#tool"
+  ],
+  "cta": "puzzlepress.bananafest-destiny.com/word-lists/christmas",
+  "spoken": false,
+  "notes": "Real-time capture of the live site at 360x640 CSS px, 3x device pixels; the grey ring marks each tap. It opens the Christmas word list (the page says an AI wrote the list), scrolls through the 50 words and the sample puzzle the page makes from them, taps 'Make a Christmas word search book free', and lands in the tool with the title 'Christmas Word Search' and the Christmas theme already set by the link (no other settings touched: 50 puzzles, 6x9, medium). It downloads the interior (66 pages: puzzles on pages 3 to 52, a Solutions divider on 53, answers six to a page from 54, read from the PDF), then the cover, and ends on puzzle 1, the answer page for puzzles 1 and 2, and the cover, rendered from those files. About 10 s in the middle is the book laying itself out page by page in real time. The final 2.2 s hold the cover still for the end card. Shot 2026-12-11 on the American-spelling site.",
+  "post_by": "2026-12-25"
+}
