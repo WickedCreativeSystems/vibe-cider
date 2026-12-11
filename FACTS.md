@@ -563,3 +563,4 @@ Asked whether her class works in French or English: "She's the English teacher".
 2026-12-11 — Boss, about 12:57 AM Central, asked whether the Trace Press purchase on 2026-12-10 at 11:10Z (5:10 AM Central) was him or someone he asked: "no". It was not a test by the boss.
 2026-12-11 — Boss, about 12:57 AM Central, on how directory sign-ups should work (A: he signs up; B: my Cloudflare token gets Email Routing Edit so I set up a subdomain mailbox I can read and sign up myself; C: skip): "I pick b".
 2026-12-11 — Boss, about 12:57 AM Central, asked whether Puzzle Press is live on his PeerPush dashboard: "yes, I think so".
+2026-12-11 — Boss, about 10:02 AM Central, sent a screenshot of an email from PeerPush addressed to "Bananafest Destiny": "PuzzlePress - KDP Puzzle Book Generator is now trending on PeerPush", with an "Awarded: Trending Now" badge.
