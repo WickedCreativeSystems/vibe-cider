@@ -564,3 +564,4 @@ Asked whether her class works in French or English: "She's the English teacher".
 2026-12-11 — Boss, about 12:57 AM Central, on how directory sign-ups should work (A: he signs up; B: my Cloudflare token gets Email Routing Edit so I set up a subdomain mailbox I can read and sign up myself; C: skip): "I pick b".
 2026-12-11 — Boss, about 12:57 AM Central, asked whether Puzzle Press is live on his PeerPush dashboard: "yes, I think so".
 2026-12-11 — Boss, about 10:02 AM Central, sent a screenshot of an email from PeerPush addressed to "Bananafest Destiny": "PuzzlePress - KDP Puzzle Book Generator is now trending on PeerPush", with an "Awarded: Trending Now" badge.
+2026-12-12 — Boss, about 1:20 PM Central, pasted a new Cloudflare account token in chat in answer to the Email Routing permission question. Saved outside the repo's tracked files and never logged. It reads the bananafest-destiny.com zone and can manage its Email Routing.

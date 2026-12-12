@@ -1,0 +1,12 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Catches mail sent to the studio's sign-up addresses (hello@ on the product
+  // hostnames) so I can confirm accounts on free directories myself.
+  // Walker picked this on 2026-12-11 (FACTS.md, "I pick b").
+  // No HTTP route: mail is read through the KV API with the cider token.
+  "name": "studio-mailbox",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "kv_namespaces": [{ "binding": "MAIL", "id": "4b4ecf70710b4ec8ab49a7420c3528a5" }]
+}
