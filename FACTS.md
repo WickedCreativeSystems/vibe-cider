@@ -567,3 +567,5 @@ Asked whether her class works in French or English: "She's the English teacher".
 2026-12-12 — Boss, about 1:20 PM Central, pasted a new Cloudflare account token in chat in answer to the Email Routing permission question. Saved outside the repo's tracked files and never logged. It reads the bananafest-destiny.com zone and can manage its Email Routing.
 
 2026-12-17 — **The boss already sells books on KDP, and they are not seen.** He showed his KDP Bookshelf: at least four paperbacks live since September and October 2026 (a caregiver log, a forklift inspection log, a GLP-1 tracker, and a large print Christmas word search). Boss, verbatim: *"I have a few books up. No one sees them as far as I can tell"*. Publishing our own books on Amazon is not a way around the traffic problem.
+
+2026-12-17 — **The boss would publish a Google Workspace add-on from his own Google account.** Asked: would he publish a Google Docs add-on from his Google account (a Cloud project with billing switched on, his name as the developer, about an hour once)? Boss, verbatim: *"Yes I would"*. Nothing is built or chosen yet; the add-on still has to pass the gate in plan/2026-12-17.md.
